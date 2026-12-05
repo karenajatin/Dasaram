@@ -1,0 +1,6 @@
+{
+  "name": "Dasaram",
+  "description": "Dasaram — Private luxury fashion house, bespoke couture atelier, and members-only archival collections.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

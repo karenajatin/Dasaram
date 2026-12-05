@@ -1,0 +1,176 @@
+import React, { useState } from 'react';
+import { Download, ArrowRight } from 'lucide-react';
+import { CollectionPiece } from '../data/dasaramData';
+import { buildStaticDasaramHtml } from '../utils/staticHtmlExport';
+import { useLanguage } from '../i18n/LanguageContext';
+
+interface ContactFooterSectionProps {
+  uploadedPieces?: CollectionPiece[];
+}
+
+export const ContactFooterSection: React.FC<ContactFooterSectionProps> = ({
+  uploadedPieces = [],
+}) => {
+  const { t } = useLanguage();
+  const [dispatchEmail, setDispatchEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+  const [dispatchError, setDispatchError] = useState('');
+
+  const handleDispatchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setDispatchError('');
+    if (!dispatchEmail.trim() || !dispatchEmail.includes('@')) {
+      setDispatchError(t.contact.dispatchError);
+      return;
+    }
+    setSubscribed(true);
+    setDispatchEmail('');
+  };
+
+  const handleDownloadStaticHtml = () => {
+    const html = buildStaticDasaramHtml(uploadedPieces);
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'dasaram.html';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <>
+      <section
+        id="contact"
+        className="luxury-section-divider py-28 md:py-32 px-6 md:px-12 bg-[#0c0c0d]"
+      >
+        <div className="max-w-[1320px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14">
+          {/* Private Salon Addresses */}
+          <div className="lg:col-span-7">
+            <p className="text-sm text-[#c6a87c] mb-3">{t.contact.kicker}</p>
+            <h2 className="font-serif text-[clamp(2rem,3.6vw,3rem)] leading-[1.1] tracking-[-0.02em] text-[#edeae4] font-normal">
+              {t.contact.heading}
+            </h2>
+
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-8 pt-8 luxury-rule-top">
+              {t.contact.salons.map((salon) => (
+                <div key={salon.city}>
+                  <h3 className="font-serif text-xl text-[#edeae4] font-normal">{salon.city}</h3>
+                  <p className="mt-2 text-sm text-[#9a968e] leading-relaxed">{salon.address}</p>
+                  <p className="mt-2 text-xs text-[#7c776e]">{salon.hours}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Private Dispatch (Newsletter) */}
+          <div className="lg:col-span-5 luxury-panel-accent p-8 flex flex-col justify-between">
+            <div>
+              <p className="text-sm text-[#c6a87c] mb-2">{t.contact.dispatchKicker}</p>
+              <h3 className="font-serif text-2xl text-[#edeae4] font-normal">
+                {t.contact.dispatchHeading}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-[#9a968e]">
+                {t.contact.dispatchBody}
+              </p>
+            </div>
+
+            {subscribed ? (
+              <div className="mt-8 pt-5 luxury-rule-top text-sm text-[#e2caa0]">
+                {t.contact.dispatchSuccess}
+              </div>
+            ) : (
+              <form onSubmit={handleDispatchSubmit} className="mt-8 space-y-3" noValidate>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <label htmlFor="dispatch-email" className="sr-only">
+                    {t.contact.dispatchPlaceholder}
+                  </label>
+                  <input
+                    id="dispatch-email"
+                    type="email"
+                    value={dispatchEmail}
+                    onChange={(e) => setDispatchEmail(e.target.value)}
+                    placeholder={t.contact.dispatchPlaceholder}
+                    className="luxury-input flex-1 px-4 py-3 text-sm"
+                  />
+                  <button
+                    type="submit"
+                    className="btn-luxury-secondary px-6 py-3 text-sm text-[#edeae4]"
+                  >
+                    <span>{t.contact.subscribeButton}</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#c6a87c]" />
+                  </button>
+                </div>
+                {dispatchError && (
+                  <p role="alert" className="text-xs text-[#e09f7d]">
+                    {dispatchError}
+                  </p>
+                )}
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Minimal Footer & Portfolio Showcase Disclaimer */}
+      <footer className="py-12 px-6 md:px-12 bg-[#0a0a0a]">
+        <div className="max-w-[1320px] mx-auto">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div>
+              <a
+                href="#hero"
+                className="font-serif text-2xl tracking-[0.05em] text-[#edeae4] hover:text-[#e2caa0] transition-colors"
+              >
+                {t.brandName}
+              </a>
+              <p className="mt-1.5 text-xs text-[#7c776e]">
+                {t.contact.footerTagline} &copy; {new Date().getFullYear()}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-6 text-xs">
+              <a href="#collections" className="luxury-nav-link">
+                {t.nav.collections}
+              </a>
+              <a href="#atelier" className="luxury-nav-link">
+                {t.nav.atelier}
+              </a>
+              <a href="#membership" className="luxury-nav-link">
+                {t.nav.membership}
+              </a>
+              <a href="#contact" className="luxury-nav-link">
+                {t.nav.contact}
+              </a>
+              <a href="mailto:concierge@dasaram.house" className="luxury-nav-link">
+                {t.contact.conciergeLink}
+              </a>
+
+              <button
+                type="button"
+                onClick={handleDownloadStaticHtml}
+                className="btn-luxury-secondary px-4 py-2 text-xs text-[#e2caa0]"
+              >
+                <Download className="w-3.5 h-3.5 text-[#c6a87c]" />
+                <span>{t.contact.exportHtml}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Non-Commercial Portfolio Showcase & Privacy Disclaimer */}
+          <div className="mt-10 pt-7 luxury-rule-top">
+            <div className="luxury-panel px-6 py-5 border border-[#c6a87c]/20">
+              <p className="text-xs font-medium text-[#c6a87c]">
+                {t.contact.disclaimerTitle}
+              </p>
+              <p className="mt-2 text-xs leading-[1.8] text-[#9a968e]">
+                {t.contact.disclaimerBody}
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+};

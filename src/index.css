@@ -1,0 +1,802 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-obsidian: #0a0a0a;
+  --color-obsidian-soft: #101010;
+  --color-obsidian-elevated: #141414;
+  --color-champagne: #c6a87c;
+  --color-champagne-bright: #dec499;
+  --color-champagne-muted: #8b7656;
+  --color-ivory: #edeae4;
+  --color-ash: #9a968e;
+  --color-ash-muted: #69655e;
+}
+
+:root {
+  /* Dasaram Unified Luxury Design Tokens */
+  --ds-obsidian: #0a0a0a;
+  --ds-surface: #0e0e10;
+  --ds-surface-elevated: #141417;
+  --ds-surface-warm: #15130f;
+
+  --ds-champagne: #c6a87c;
+  --ds-champagne-light: #e2caa0;
+  --ds-champagne-deep: #9e8155;
+  --ds-ivory: #edeae4;
+  --ds-ash: #9a968e;
+
+  /* Refined Hairline Border Tokens */
+  --ds-border-subtle: rgba(237, 234, 228, 0.085);
+  --ds-border-medium: rgba(237, 234, 228, 0.14);
+  --ds-border-gold-subtle: rgba(198, 168, 124, 0.24);
+  --ds-border-gold: rgba(198, 168, 124, 0.44);
+  --ds-border-gold-strong: rgba(226, 202, 160, 0.72);
+
+  /* Tailored Architectural Radii (outer panel 4px, nested control 2px-3px) */
+  --ds-radius-panel: 4px;
+  --ds-radius-btn: 3px;
+  --ds-radius-control: 2px;
+
+  /* Motion Timing */
+  --ds-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ds-t-fast: 160ms;
+  --ds-t-base: 260ms;
+  --ds-t-slow: 420ms;
+}
+
+@layer base {
+  html {
+    background-color: var(--ds-obsidian);
+    color: var(--ds-ivory);
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ds-obsidian);
+    color: var(--ds-ivory);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  /* Royal Gujarati Luxury Typography: Rasa (high-contrast editorial display serif) + Noto Serif Gujarati */
+  html[lang="gu"] {
+    --font-serif: "Rasa", "Noto Serif Gujarati", Georgia, serif;
+    --font-sans: "Noto Serif Gujarati", "Manrope", system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  html[lang="gu"] .font-serif,
+  html[lang="gu"] h1,
+  html[lang="gu"] h2,
+  html[lang="gu"] h3,
+  html[lang="gu"] h4 {
+    font-family: "Rasa", "Noto Serif Gujarati", Georgia, serif;
+    letter-spacing: 0 !important;
+    line-height: 1.24;
+  }
+
+  html[lang="gu"] button,
+  html[lang="gu"] a,
+  html[lang="gu"] p,
+  html[lang="gu"] span,
+  html[lang="gu"] li,
+  html[lang="gu"] input,
+  html[lang="gu"] textarea,
+  html[lang="gu"] select {
+    letter-spacing: 0 !important;
+  }
+
+  /* Royal Hindi (Devanagari) Luxury Typography: Rozha One (Didone-style royal display serif) + Tiro Devanagari Hindi */
+  html[lang="hi"] {
+    --font-serif: "Rozha One", "Tiro Devanagari Hindi", "Noto Serif Devanagari", Georgia, serif;
+    --font-sans: "Tiro Devanagari Hindi", "Noto Serif Devanagari", "Manrope", system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  html[lang="hi"] .font-serif,
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3,
+  html[lang="hi"] h4 {
+    font-family: "Rozha One", "Tiro Devanagari Hindi", "Noto Serif Devanagari", Georgia, serif;
+    letter-spacing: 0 !important;
+    line-height: 1.26;
+  }
+
+  html[lang="hi"] button,
+  html[lang="hi"] a,
+  html[lang="hi"] p,
+  html[lang="hi"] span,
+  html[lang="hi"] li,
+  html[lang="hi"] input,
+  html[lang="hi"] textarea,
+  html[lang="hi"] select {
+    letter-spacing: 0 !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   1. LUXURY SECTION DIVIDERS & HAIRLINE RULES
+   ========================================================================== */
+
+/* Tapered horizontal champagne divider replacing harsh flat section borders */
+.luxury-section-divider {
+  position: relative;
+}
+
+.luxury-section-divider::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(198, 168, 124, 0.08) 12%,
+    rgba(198, 168, 124, 0.34) 50%,
+    rgba(198, 168, 124, 0.08) 88%,
+    transparent 100%
+  );
+}
+
+/* Header tapered bottom hairline */
+.luxury-header-bar {
+  position: fixed;
+  background: linear-gradient(180deg, rgba(10, 10, 11, 0.97) 0%, rgba(10, 10, 11, 0.93) 100%);
+}
+
+.luxury-header-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(198, 168, 124, 0.06) 0%,
+    rgba(198, 168, 124, 0.28) 35%,
+    rgba(226, 202, 160, 0.36) 50%,
+    rgba(198, 168, 124, 0.28) 65%,
+    rgba(198, 168, 124, 0.06) 100%
+  );
+}
+
+/* Graduated interior horizontal hairline rules */
+.luxury-rule {
+  position: relative;
+}
+
+.luxury-rule-bottom {
+  border-bottom: 1px solid transparent;
+  background-image: linear-gradient(
+    90deg,
+    rgba(198, 168, 124, 0.28) 0%,
+    rgba(237, 234, 228, 0.1) 42%,
+    rgba(237, 234, 228, 0.04) 100%
+  );
+  background-position: bottom;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+
+.luxury-rule-top {
+  border-top: 1px solid transparent;
+  background-image: linear-gradient(
+    90deg,
+    rgba(198, 168, 124, 0.24) 0%,
+    rgba(237, 234, 228, 0.1) 42%,
+    rgba(237, 234, 228, 0.04) 100%
+  );
+  background-position: top;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+
+/* Subtle warm vertical divider for editorial grids on desktop */
+.luxury-divider-list > * + * {
+  border-top: 1px solid rgba(237, 234, 228, 0.075);
+}
+
+/* ==========================================================================
+   2. LUXURY BUTTON SYSTEM (PRIMARY · SECONDARY · TERTIARY · ICON · SEGMENTS)
+   ========================================================================== */
+
+/* Shared refined button foundation */
+.btn-luxury-primary,
+.btn-luxury-secondary,
+.btn-luxury-ghost,
+.btn-luxury-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: var(--ds-radius-btn);
+  letter-spacing: 0.045em;
+  line-height: 1.15;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  transition:
+    transform var(--ds-t-fast) var(--ds-ease),
+    border-color var(--ds-t-base) var(--ds-ease),
+    background-color var(--ds-t-base) var(--ds-ease),
+    color var(--ds-t-fast) var(--ds-ease),
+    box-shadow var(--ds-t-base) var(--ds-ease),
+    opacity var(--ds-t-fast) var(--ds-ease);
+}
+
+.btn-luxury-primary:focus-visible,
+.btn-luxury-secondary:focus-visible,
+.btn-luxury-ghost:focus-visible,
+.btn-luxury-icon:focus-visible,
+.btn-luxury-link:focus-visible,
+.luxury-segment-btn:focus-visible {
+  outline: 1px solid var(--ds-champagne-light);
+  outline-offset: 3px;
+}
+
+.btn-luxury-primary:disabled,
+.btn-luxury-secondary:disabled,
+.btn-luxury-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- PRIMARY: Brushed Champagne Bullion CTA --- */
+.btn-luxury-primary {
+  background: linear-gradient(135deg, #dcc196 0%, #c6a87c 48%, #b39263 100%);
+  border: 1px solid rgba(236, 216, 180, 0.72);
+  color: #0b0a09;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 240, 0.52),
+    inset 0 -1px 0 rgba(74, 54, 24, 0.28),
+    0 6px 20px -10px rgba(198, 168, 124, 0.32);
+}
+
+/* Restrained directional satin metallic sheen on hover (compositor-only transform) */
+.btn-luxury-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 251, 242, 0.34) 48%,
+    rgba(255, 251, 242, 0.08) 56%,
+    transparent 74%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 620ms var(--ds-ease);
+  pointer-events: none;
+}
+
+.btn-luxury-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e6cea6 0%, #d4b689 50%, #c2a070 100%);
+  border-color: rgba(247, 232, 202, 0.9);
+  color: #080706;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 245, 0.65),
+    inset 0 -1px 0 rgba(74, 54, 24, 0.22),
+    0 12px 30px -10px rgba(198, 168, 124, 0.48);
+}
+
+.btn-luxury-primary:hover:not(:disabled)::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+.btn-luxury-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.992);
+  box-shadow:
+    inset 0 2px 5px rgba(48, 34, 14, 0.32),
+    0 4px 12px -8px rgba(198, 168, 124, 0.3);
+}
+
+/* --- SECONDARY: Satin Obsidian Atelier Framed Button --- */
+.btn-luxury-secondary {
+  background: linear-gradient(180deg, #171614 0%, #0d0d0e 100%);
+  border: 1px solid rgba(198, 168, 124, 0.38);
+  color: var(--ds-ivory);
+  font-weight: 500;
+  box-shadow:
+    inset 0 1px 0 rgba(237, 234, 228, 0.075),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 4px 16px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* Delicate champagne top-edge glint */
+.btn-luxury-secondary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(226, 202, 160, 0.55),
+    transparent
+  );
+  opacity: 0.38;
+  transition: opacity var(--ds-t-base) var(--ds-ease);
+  pointer-events: none;
+}
+
+.btn-luxury-secondary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #201d18 0%, #13110e 100%);
+  border-color: var(--ds-border-gold-strong);
+  color: #f6f1e7;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 202, 160, 0.2),
+    0 10px 26px -12px rgba(198, 168, 124, 0.36);
+}
+
+.btn-luxury-secondary:hover:not(:disabled)::before {
+  opacity: 1;
+}
+
+.btn-luxury-secondary:active:not(:disabled) {
+  transform: translateY(0) scale(0.992);
+  background: linear-gradient(180deg, #131210 0%, #0b0b0c 100%);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* --- TERTIARY GHOST: Subtle Architectural Utility & Preset Control --- */
+.btn-luxury-ghost {
+  background: rgba(18, 18, 20, 0.65);
+  border: 1px solid rgba(237, 234, 228, 0.11);
+  color: #a5a096;
+  font-weight: 400;
+  box-shadow: inset 0 1px 0 rgba(237, 234, 228, 0.04);
+}
+
+.btn-luxury-ghost:hover:not(:disabled) {
+  background: rgba(26, 23, 19, 0.9);
+  border-color: rgba(198, 168, 124, 0.44);
+  color: var(--ds-champagne-light);
+  transform: translateY(-0.5px);
+  box-shadow: 0 6px 18px -10px rgba(198, 168, 124, 0.26);
+}
+
+.btn-luxury-ghost:active:not(:disabled) {
+  transform: translateY(0) scale(0.99);
+}
+
+/* --- TERTIARY EDITORIAL LINK: Precision Hairline Underline Reveal --- */
+.btn-luxury-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.35rem;
+  color: var(--ds-champagne);
+  letter-spacing: 0.045em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: color var(--ds-t-fast) var(--ds-ease);
+}
+
+.btn-luxury-link::before,
+.btn-luxury-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+}
+
+.btn-luxury-link::before {
+  background: rgba(198, 168, 124, 0.28);
+}
+
+.btn-luxury-link::after {
+  background: linear-gradient(90deg, #e5cfa6 0%, #c6a87c 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--ds-t-base) var(--ds-ease);
+}
+
+.btn-luxury-link:hover {
+  color: var(--ds-champagne-light);
+}
+
+.btn-luxury-link:hover::after {
+  transform: scaleX(1);
+}
+
+.btn-luxury-link:active {
+  opacity: 0.84;
+}
+
+/* --- ICON BUTTON: Compact Architectural Action --- */
+.btn-luxury-icon {
+  background: linear-gradient(180deg, #151517 0%, #0d0d0f 100%);
+  border: 1px solid rgba(237, 234, 228, 0.13);
+  color: #b4afa6;
+  box-shadow: inset 0 1px 0 rgba(237, 234, 228, 0.055);
+}
+
+.btn-luxury-icon:hover:not(:disabled) {
+  background: linear-gradient(180deg, #1d1a16 0%, #12110e 100%);
+  border-color: rgba(198, 168, 124, 0.56);
+  color: var(--ds-champagne-light);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -10px rgba(198, 168, 124, 0.34);
+}
+
+.btn-luxury-icon:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+}
+
+/* --- SEGMENTED TAB / FILTER TRACK --- */
+.luxury-segment-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: var(--ds-radius-panel);
+  background: #0b0b0d;
+  border: 1px solid rgba(237, 234, 228, 0.095);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.luxury-segment-btn {
+  position: relative;
+  border-radius: var(--ds-radius-control);
+  border: 1px solid transparent;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  color: #9a968e;
+  transition:
+    color var(--ds-t-fast) var(--ds-ease),
+    background-color var(--ds-t-base) var(--ds-ease),
+    border-color var(--ds-t-base) var(--ds-ease),
+    box-shadow var(--ds-t-base) var(--ds-ease);
+}
+
+.luxury-segment-btn:hover:not([data-active="true"]) {
+  color: var(--ds-ivory);
+  background: rgba(237, 234, 228, 0.04);
+}
+
+.luxury-segment-btn[data-active="true"] {
+  background: linear-gradient(180deg, #1f1c17 0%, #151310 100%);
+  border-color: rgba(198, 168, 124, 0.45);
+  color: var(--ds-champagne-light);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 202, 160, 0.22),
+    0 2px 10px -4px rgba(0, 0, 0, 0.7);
+}
+
+/* ==========================================================================
+   3. LUXURY CONTAINERS, PANELS, CARDS & INPUTS
+   ========================================================================== */
+
+.luxury-panel {
+  position: relative;
+  border-radius: var(--ds-radius-panel);
+  background: linear-gradient(180deg, #101012 0%, #0c0c0e 100%);
+  border: 1px solid var(--ds-border-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(237, 234, 228, 0.055),
+    0 18px 44px -32px rgba(0, 0, 0, 0.85);
+}
+
+.luxury-panel-accent {
+  position: relative;
+  border-radius: var(--ds-radius-panel);
+  background: linear-gradient(180deg, #121110 0%, #0d0d0e 100%);
+  border: 1px solid rgba(198, 168, 124, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 202, 160, 0.12),
+    0 20px 50px -32px rgba(0, 0, 0, 0.9);
+}
+
+/* Interactive Luxury Card (Collections, Lookbook, Membership Tiers) */
+.luxury-card {
+  position: relative;
+  border-radius: var(--ds-radius-panel);
+  background: linear-gradient(180deg, #111113 0%, #0d0d0f 100%);
+  border: 1px solid rgba(237, 234, 228, 0.085);
+  box-shadow: inset 0 1px 0 rgba(237, 234, 228, 0.045);
+  transition:
+    transform var(--ds-t-base) var(--ds-ease),
+    border-color var(--ds-t-base) var(--ds-ease),
+    box-shadow var(--ds-t-base) var(--ds-ease),
+    background-color var(--ds-t-base) var(--ds-ease);
+}
+
+.luxury-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(226, 202, 160, 0.6),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity var(--ds-t-base) var(--ds-ease);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.luxury-card:hover {
+  border-color: rgba(198, 168, 124, 0.44);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 202, 160, 0.14),
+    0 22px 44px -26px rgba(0, 0, 0, 0.92),
+    0 0 28px -14px rgba(198, 168, 124, 0.26);
+}
+
+.luxury-card:hover::before {
+  opacity: 1;
+}
+
+.luxury-card[data-selected="true"] {
+  background: linear-gradient(180deg, #161410 0%, #0f0e0c 100%);
+  border-color: rgba(198, 168, 124, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(226, 202, 160, 0.2),
+    0 20px 44px -26px rgba(0, 0, 0, 0.92),
+    0 0 30px -14px rgba(198, 168, 124, 0.22);
+}
+
+.luxury-card[data-selected="true"]::before {
+  opacity: 0.85;
+}
+
+/* Tailored Obsidian Form Inputs, Textareas & Selects */
+.luxury-input {
+  width: 100%;
+  border-radius: var(--ds-radius-btn);
+  background: #0a0a0c;
+  border: 1px solid rgba(237, 234, 228, 0.11);
+  color: var(--ds-ivory);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  transition:
+    border-color var(--ds-t-base) var(--ds-ease),
+    box-shadow var(--ds-t-base) var(--ds-ease),
+    background-color var(--ds-t-base) var(--ds-ease);
+}
+
+.luxury-input::placeholder {
+  color: #615d55;
+}
+
+.luxury-input:hover {
+  border-color: rgba(198, 168, 124, 0.3);
+}
+
+.luxury-input:focus {
+  outline: none;
+  background: #0d0d0f;
+  border-color: rgba(198, 168, 124, 0.68);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.4),
+    0 0 0 3px rgba(198, 168, 124, 0.11);
+}
+
+/* Subtle Primary Navigation Link Hover Underline */
+.luxury-nav-link {
+  position: relative;
+  padding-block: 0.3rem;
+  letter-spacing: 0.03em;
+  color: #9e9a91;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color var(--ds-t-fast) var(--ds-ease);
+}
+
+.luxury-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4b689 25%, #e2caa0 50%, #d4b689 75%, transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--ds-t-base) var(--ds-ease);
+}
+
+.luxury-nav-link:hover {
+  color: var(--ds-ivory);
+}
+
+.luxury-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   4. AMBIENT MOTION & ACCESSIBILITY
+   ========================================================================== */
+
+@keyframes slow-drift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.14;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+    opacity: 0.22;
+  }
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.14;
+  }
+}
+
+.ambient-champagne-drift {
+  animation: slow-drift 18s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ambient-champagne-drift {
+    animation: none;
+  }
+  .btn-luxury-primary::after {
+    display: none;
+  }
+  .btn-luxury-primary,
+  .btn-luxury-secondary,
+  .btn-luxury-ghost,
+  .btn-luxury-icon,
+  .luxury-card {
+    transition-duration: 0.01ms !important;
+  }
+  .btn-luxury-primary:hover,
+  .btn-luxury-secondary:hover,
+  .btn-luxury-ghost:hover,
+  .btn-luxury-icon:hover,
+  .luxury-card:hover {
+    transform: none;
+  }
+}
+
+/* Custom sleek dark audio player accents */
+audio.dasaram-audio {
+  filter: invert(0.92) sepia(0.22) saturate(0.8) hue-rotate(355deg) contrast(0.95);
+}
+
+/* ==========================================================================
+   5. ORNAMENTAL GOLD PICTURE FRAME SYSTEM
+   ========================================================================== */
+
+.ornamental-gold-frame {
+  background: radial-gradient(circle at 50% 45%, #11100e 0%, #070708 78%);
+}
+
+/* Outer beveled champagne-gold metallic rail (hollow masked gradient border) */
+.ornamental-rail-outer {
+  border-radius: 2px;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    #f7e2a8 0%,
+    #b68942 18%,
+    #fceec0 38%,
+    #9a6f2e 55%,
+    #e8c47a 76%,
+    #7f5922 90%,
+    #f4dc9e 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 6px rgba(212, 171, 98, 0.36));
+  transition: filter var(--ds-t-slow) var(--ds-ease);
+}
+
+/* Inner fine gold fillet rail (hollow masked gradient border) */
+.ornamental-rail-inner {
+  border-radius: 1px;
+  padding: 1.5px;
+  background: linear-gradient(
+    135deg,
+    #b58b46 0%,
+    #f2d896 28%,
+    #a37937 54%,
+    #e9c77f 80%,
+    #8e662b 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* Subtle warm specular gold glints along rails (matching reference highlights) */
+.ornamental-glint-h {
+  width: 54px;
+  height: 5px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 248, 224, 0.92) 0%,
+    rgba(236, 198, 120, 0.45) 36%,
+    transparent 74%
+  );
+  opacity: 0.78;
+  transition: opacity var(--ds-t-slow) var(--ds-ease);
+}
+
+.ornamental-glint-v {
+  width: 5px;
+  height: 54px;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 248, 224, 0.92) 0%,
+    rgba(236, 198, 120, 0.45) 36%,
+    transparent 74%
+  );
+  opacity: 0.78;
+  transition: opacity var(--ds-t-slow) var(--ds-ease);
+}
+
+.group:hover .ornamental-rail-outer,
+.ornamental-gold-frame:hover .ornamental-rail-outer {
+  filter: drop-shadow(0 0 10px rgba(232, 198, 126, 0.58));
+}
+
+.group:hover .ornamental-glint-h,
+.group:hover .ornamental-glint-v,
+.ornamental-gold-frame:hover .ornamental-glint-h,
+.ornamental-gold-frame:hover .ornamental-glint-v {
+  opacity: 1;
+}
+
