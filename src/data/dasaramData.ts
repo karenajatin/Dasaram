@@ -65,7 +65,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Sharp structured single-breasted three-piece evening tuxedo rendered entirely in deep obsidian tones, distinguished by relief-woven botanical brocade lapels and a matching tailored vest.',
     svgVariant: 'tuxedo',
-    imageUrl: '/assets/aistudio/c75a79ac88656dbd3ee32c4fa4701ad7_4896f182.jpg',
+    imageUrl: 'assets/aistudio/c75a79ac88656dbd3ee32c4fa4701ad7_4896f182.jpg',
     rankNumber: 1,
   },
   {
@@ -84,7 +84,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Commanding ankle-length structured overcoat layered over an embroidered black dress shirt, sharp notched waistcoat with chain clasp, and slim tailored black trousers.',
     svgVariant: 'overcoat',
-    imageUrl: '/assets/aistudio/cde049257cf074115725cace0d4e4c38_a97eb9be.jpg',
+    imageUrl: 'assets/aistudio/cde049257cf074115725cace0d4e4c38_a97eb9be.jpg',
     rankNumber: 2,
   },
   {
@@ -103,7 +103,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Dramatic floor-length tailored greatcoat edged with fine metallic piping and embroidered cuffs, paired with a sculpted black vest, silver lapel insignia, and pleated trousers.',
     svgVariant: 'overcoat',
-    imageUrl: '/assets/aistudio/663f20f8d26bcb6201ceb84ea48afe94_989478b5.jpg',
+    imageUrl: 'assets/aistudio/663f20f8d26bcb6201ceb84ea48afe94_989478b5.jpg',
     rankNumber: 3,
   },
   {
@@ -122,7 +122,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Immaculate tailored ivory jacket and matching waistcoat with gold dome buttons, elevated by dramatic sculpted metallic gold filigree cascading asymmetrically across the bodice.',
     svgVariant: 'tuxedo',
-    imageUrl: '/assets/aistudio/42ca2b521a5c14f57ceed8c29e1b0033_18d54d20.jpg',
+    imageUrl: 'assets/aistudio/42ca2b521a5c14f57ceed8c29e1b0033_18d54d20.jpg',
     rankNumber: 4,
   },
   {
@@ -141,7 +141,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Architectural stand-collar diagonal-wrap jacket tailored cleanly at the waist, paired with slim matching starry obsidian trousers bearing synchronized silver botanical motif embroidery.',
     svgVariant: 'tuxedo',
-    imageUrl: '/assets/aistudio/b974c53a33b162b8932cd952850a69e7_a4dc321b.jpg',
+    imageUrl: 'assets/aistudio/b974c53a33b162b8932cd952850a69e7_a4dc321b.jpg',
     rankNumber: 5,
   },
   {
@@ -160,7 +160,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Asymmetric belted ivory blazer with micro-pleated chest geometry and sweeping espresso drape falling cleanly over wide-leg tailored trousers accented with botanical ink artwork.',
     svgVariant: 'cape',
-    imageUrl: '/assets/aistudio/e68cc6df8d34ccb7fcd4d041f8aee095_8f2b9d3b.jpg',
+    imageUrl: 'assets/aistudio/e68cc6df8d34ccb7fcd4d041f8aee095_8f2b9d3b.jpg',
     rankNumber: 6,
   },
   {
@@ -179,7 +179,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Sculpted double-breasted cutaway evening jacket finished with silver-and-pearl botanical embellishments framing the white shawl lapel and matching embroidered cuffs.',
     svgVariant: 'tuxedo',
-    imageUrl: '/assets/aistudio/3a5ab1db902dc9bd2e01dfde7b8f45a3_4c4c6844.jpg',
+    imageUrl: 'assets/aistudio/3a5ab1db902dc9bd2e01dfde7b8f45a3_4c4c6844.jpg',
     rankNumber: 7,
   },
   {
@@ -198,7 +198,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Full three-piece crimson-burgundy tailored suit worn with a black silk shirt, matching burgundy tie, leather gloves, and a flowing shoulder-draped ceremonial cloak.',
     svgVariant: 'cape',
-    imageUrl: '/assets/aistudio/c1ce3eab5e998e067264e909525e9f30_81941bf4.jpg',
+    imageUrl: 'assets/aistudio/c1ce3eab5e998e067264e909525e9f30_81941bf4.jpg',
     rankNumber: 8,
   },
   {
@@ -217,7 +217,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Clean concealed-placket asymmetric bandhgala silhouette featuring satin-piped cuffs and a striking sculptural metallic branch ornament tracing the diagonal front closure.',
     svgVariant: 'tuxedo',
-    imageUrl: '/assets/aistudio/a6ed651213859e5e225224d8c696c403_39150a87.jpg',
+    imageUrl: 'assets/aistudio/a6ed651213859e5e225224d8c696c403_39150a87.jpg',
     rankNumber: 9,
   },
   {
@@ -236,7 +236,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Six-button peak-lapel double-breasted emerald blazer cut with strong structured shoulders and balanced against elongated high-waisted black bootcut-flare trousers.',
     svgVariant: 'tuxedo',
-    imageUrl: '/assets/aistudio/06c2726cd0cc8dbdc3ebd4d178ba1ef8_46aad1d1.jpg',
+    imageUrl: 'assets/aistudio/06c2726cd0cc8dbdc3ebd4d178ba1ef8_46aad1d1.jpg',
     rankNumber: 10,
   },
   {
@@ -255,7 +255,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'High-contrast sartorial pairing uniting a crisp double-breasted black pinstripe jacket and open white shirt with sweeping architectural ivory flared trousers.',
     svgVariant: 'tuxedo',
-    imageUrl: '/assets/aistudio/9bb3325c7d267c001d4da658e7b20633_a85aca9b.jpg',
+    imageUrl: 'assets/aistudio/9bb3325c7d267c001d4da658e7b20633_a85aca9b.jpg',
     rankNumber: 11,
   },
   {
@@ -274,7 +274,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Cohesive cold-weather luxury silhouette combining a notched-lapel charcoal tailored overcoat with tonal black trousers, leather gloves, and polished black boots.',
     svgVariant: 'overcoat',
-    imageUrl: '/assets/aistudio/6290552fb535cd90e914a059600c2c6f_d89ec8cb.jpg',
+    imageUrl: 'assets/aistudio/6290552fb535cd90e914a059600c2c6f_d89ec8cb.jpg',
     rankNumber: 12,
   },
   {
@@ -293,7 +293,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Effortless monochrome elegance anchored by a structured ivory chalk-stripe blazer with dark horn buttons, slim black wool trousers, leather belt, and sleek dress boots.',
     svgVariant: 'tuxedo',
-    imageUrl: '/assets/aistudio/eede3c4c65e822cb004ce0a8e9f16122_0b32ece4.jpg',
+    imageUrl: 'assets/aistudio/eede3c4c65e822cb004ce0a8e9f16122_0b32ece4.jpg',
     rankNumber: 13,
   },
   {
@@ -312,7 +312,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Minimalist contemporary quiet-luxury uniform balancing a sleek zip-front black leather jacket against fluid high-waisted wide-leg trousers and structured leather accessories.',
     svgVariant: 'overcoat',
-    imageUrl: '/assets/aistudio/5866cb40ef63b80a1e06118ab2e1987f_c426375e.jpg',
+    imageUrl: 'assets/aistudio/5866cb40ef63b80a1e06118ab2e1987f_c426375e.jpg',
     rankNumber: 14,
   },
   {
@@ -331,7 +331,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Sharp waist-suppressed tan tailored jacket featuring chest flap pockets with contrast black piping, cleanly grounded by elongated wide-hem black trousers.',
     svgVariant: 'tuxedo',
-    imageUrl: '/assets/aistudio/dc04d8c0a6f18db4677d2ae940b1085a_264e8c16.jpg',
+    imageUrl: 'assets/aistudio/dc04d8c0a6f18db4677d2ae940b1085a_264e8c16.jpg',
     rankNumber: 15,
   },
   {
@@ -350,7 +350,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Classic Italian-inspired double-breasted ivory pinstripe jacket and matching trousers featuring a crisp flap ticket pocket and bold open-collar burgundy shirting.',
     svgVariant: 'tuxedo',
-    imageUrl: '/assets/aistudio/afd89ad32df8d128ee5e491525136521_5d1ff8c1.jpg',
+    imageUrl: 'assets/aistudio/afd89ad32df8d128ee5e491525136521_5d1ff8c1.jpg',
     rankNumber: 16,
   },
   {
@@ -369,7 +369,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Bold luxury streetwear full look combining a zip-front embroidered black-and-gold racing jacket with wide utility denim and coordinated black-and-gold footwear and hardware.',
     svgVariant: 'overcoat',
-    imageUrl: '/assets/aistudio/bc4e9db13e662d16ffc93a35bab4b0aa_c525f49c.jpg',
+    imageUrl: 'assets/aistudio/bc4e9db13e662d16ffc93a35bab4b0aa_c525f49c.jpg',
     rankNumber: 17,
   },
   {
@@ -388,7 +388,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Clean monochrome evening-resort look featuring cuffed ombre shirting paired with double-button waistband black dress trousers and chunky horsebit patent loafers.',
     svgVariant: 'trouser',
-    imageUrl: '/assets/aistudio/d57fae01a9da6faf7ca2268289db07ce_bb900e7e.jpg',
+    imageUrl: 'assets/aistudio/d57fae01a9da6faf7ca2268289db07ce_bb900e7e.jpg',
     rankNumber: 18,
   },
   {
@@ -407,7 +407,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Effortless warm-weather capsule centered on airy white linen shirting and straight-leg sand drawstring trousers tailored for understated daytime leisure.',
     svgVariant: 'trouser',
-    imageUrl: '/assets/aistudio/56461f28a754828692afeaefa6adef13_1be8d211.jpg',
+    imageUrl: 'assets/aistudio/56461f28a754828692afeaefa6adef13_1be8d211.jpg',
     rankNumber: 19,
   },
   {
@@ -426,7 +426,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Concept portrait highlighting a clean two-button ivory formal blazer finished with gold lapel chain hardware (note: stylized lion editorial illustration).',
     svgVariant: 'tuxedo',
-    imageUrl: '/assets/aistudio/cab330adac3980b64d80cc87b3b9d8e7_31be88d0.jpg',
+    imageUrl: 'assets/aistudio/cab330adac3980b64d80cc87b3b9d8e7_31be88d0.jpg',
     rankNumber: 20,
   },
   {
@@ -445,7 +445,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Duplicate image file matching Rank #01 retained intact so all 22 submitted outfit photos remain listed accurately with zero missing items.',
     svgVariant: 'tuxedo',
-    imageUrl: '/assets/aistudio/c75a79ac88656dbd3ee32c4fa4701ad7__1__4896f182.jpg',
+    imageUrl: 'assets/aistudio/c75a79ac88656dbd3ee32c4fa4701ad7__1__4896f182.jpg',
     rankNumber: 21,
   },
   {
@@ -464,7 +464,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
     silhouetteNotes:
       'Duplicate image file matching Rank #13 retained intact so all 22 submitted outfit photos remain listed accurately with zero missing items.',
     svgVariant: 'tuxedo',
-    imageUrl: '/assets/aistudio/eede3c4c65e822cb004ce0a8e9f16122__1__0b32ece4.jpg',
+    imageUrl: 'assets/aistudio/eede3c4c65e822cb004ce0a8e9f16122__1__0b32ece4.jpg',
     rankNumber: 22,
   },
 ];
