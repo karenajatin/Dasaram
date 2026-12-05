@@ -31,14 +31,18 @@ export default defineConfig(() => {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
           if (fs.existsSync(distDir)) {
+            fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
+            const rootCname = path.resolve(__dirname, 'CNAME');
+            if (fs.existsSync(rootCname)) {
+              fs.copyFileSync(rootCname, path.join(distDir, 'CNAME'));
+            }
+            const distIndex = path.join(distDir, 'index.html');
+            if (fs.existsSync(distIndex)) {
+              fs.copyFileSync(distIndex, path.join(distDir, '404.html'));
+            }
             const docsDir = path.resolve(__dirname, 'docs');
             fs.rmSync(docsDir, {recursive: true, force: true});
             fs.cpSync(distDir, docsDir, {recursive: true, force: true});
-            fs.writeFileSync(path.join(docsDir, '.nojekyll'), '');
-            const rootCname = path.resolve(__dirname, 'CNAME');
-            if (fs.existsSync(rootCname)) {
-              fs.copyFileSync(rootCname, path.join(docsDir, 'CNAME'));
-            }
           }
         },
       },

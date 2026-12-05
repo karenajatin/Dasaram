@@ -22,18 +22,37 @@
       rel="stylesheet"
     />
     <!-- GH_PAGES_ROOT_FALLBACK_START -->
-    <style>html,body{background:#0a0a0a;color:#edeae4;margin:0;}</style>
+    <style>html,body{background:#0a0a0a;color:#edeae4;margin:0;font-family:'Cormorant Garamond',Georgia,serif;}</style>
     <script>
       (function () {
         var path = window.location.pathname || '/';
-        if (!/\/docs(\/|$)/.test(path)) {
-          var base = path.replace(/\/index\.html$/i, '');
-          if (!base.endsWith('/')) base += '/';
-          window.location.replace(base + 'docs/' + window.location.search + window.location.hash);
-        }
+        if (/\/docs(\/|$)/.test(path)) return;
+        var base = path.replace(/\/index\.html$/i, '');
+        if (!base.endsWith('/')) base += '/';
+        var target = base + 'docs/' + window.location.search + window.location.hash;
+        fetch(base + 'docs/index.html', { method: 'HEAD', cache: 'no-store' })
+          .then(function (res) {
+            if (res.ok) {
+              window.location.replace(target);
+            } else {
+              throw new Error('docs-missing');
+            }
+          })
+          .catch(function () {
+            document.addEventListener('DOMContentLoaded', function () {
+              var root = document.getElementById('root');
+              if (!root || root.childElementCount > 0) return;
+              root.innerHTML =
+                '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;text-align:center;background:#0a0a0a;color:#edeae4;">' +
+                '<div style="max-width:480px;border:1px solid rgba(198,168,124,0.35);padding:40px 32px;background:#111111;">' +
+                '<p style="letter-spacing:0.35em;font-size:11px;text-transform:uppercase;color:#c6a87c;margin:0 0 12px;">DASARAM</p>' +
+                '<h1 style="font-size:28px;font-weight:500;margin:0 0 14px;color:#f5efe6;">Publishing Live Build</h1>' +
+                '<p style="font-family:Manrope,sans-serif;font-size:13px;line-height:1.7;color:#a8a29a;margin:0;">In GitHub Repository Settings &rarr; Pages &rarr; Build and deployment, select Branch <strong style="color:#c6a87c;">gh-pages</strong> and Folder <strong style="color:#c6a87c;">/ (root)</strong>, then save.</p>' +
+                '</div></div>';
+            });
+          });
       })();
     </script>
-    <noscript><meta http-equiv="refresh" content="0; url=./docs/" /></noscript>
     <!-- GH_PAGES_ROOT_FALLBACK_END -->
   </head>
   <body class="bg-[#0a0a0a] text-[#edeae4] antialiased selection:bg-[#c6a87c]/30 selection:text-[#f5efe6]">
