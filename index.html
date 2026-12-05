@@ -21,6 +21,20 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&family=Noto+Serif+Gujarati:wght@400;500;600&family=Rasa:wght@400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
       rel="stylesheet"
     />
+    <!-- GH_PAGES_ROOT_FALLBACK_START -->
+    <style>html,body{background:#0a0a0a;color:#edeae4;margin:0;}</style>
+    <script>
+      (function () {
+        var path = window.location.pathname || '/';
+        if (!/\/docs(\/|$)/.test(path)) {
+          var base = path.replace(/\/index\.html$/i, '');
+          if (!base.endsWith('/')) base += '/';
+          window.location.replace(base + 'docs/' + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=./docs/" /></noscript>
+    <!-- GH_PAGES_ROOT_FALLBACK_END -->
   </head>
   <body class="bg-[#0a0a0a] text-[#edeae4] antialiased selection:bg-[#c6a87c]/30 selection:text-[#f5efe6]">
     <div id="root"></div>

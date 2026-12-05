@@ -10,11 +10,16 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ and mirrors the compiled static site into docs/
-      // (with .nojekyll) so GitHub Pages "Deploy from a branch" -> "/docs" works cleanly.
+      // Strips the raw GitHub Pages root redirect whenever Vite serves or builds index.html,
+      // copies src/assets into dist/, and mirrors dist/ (+ .nojekyll + CNAME) into docs/.
       {
-        name: 'copy-unbundled-src-assets-and-gh-pages-docs',
-        apply: 'build',
+        name: 'gh-pages-root-and-docs-support',
+        transformIndexHtml(html: string): string {
+          return html.replace(
+            /\s*<!-- GH_PAGES_ROOT_FALLBACK_START -->[\s\S]*?<!-- GH_PAGES_ROOT_FALLBACK_END -->\s*/g,
+            '\n'
+          );
+        },
         closeBundle(error?: Error): void {
           if (error) {
             return;
@@ -30,6 +35,10 @@ export default defineConfig(() => {
             fs.rmSync(docsDir, {recursive: true, force: true});
             fs.cpSync(distDir, docsDir, {recursive: true, force: true});
             fs.writeFileSync(path.join(docsDir, '.nojekyll'), '');
+            const rootCname = path.resolve(__dirname, 'CNAME');
+            if (fs.existsSync(rootCname)) {
+              fs.copyFileSync(rootCname, path.join(docsDir, 'CNAME'));
+            }
           }
         },
       },
