@@ -161,6 +161,17 @@ export interface SiteTranslations {
     disclaimerTitle: string;
     disclaimerBody: string;
   };
+  quickContact: {
+    dockAriaLabel: string;
+    whatsapp: string;
+    call: string;
+    email: string;
+    whatsappPrefill: string;
+    emailSubject: string;
+    emailBody: string;
+    socialKicker: string;
+    socialHeading: string;
+  };
   pieceTranslations: Record<string, LocalizedPieceCopy>;
 }
 
@@ -282,8 +293,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       formHeading: 'Request Private Admission & Fitting',
       formDescription:
         'Every request is reviewed personally by our Salon Membership Committee. Approved patrons receive a private fitting invitation discreetly.',
-      directInquiries: 'Direct inquiries · concierge@dasaram.house',
-      privateLine: 'Private line · +39 02 8941 0024',
+      directInquiries: 'Demo inquiries · demo@dasaram.example',
+      privateLine: 'Demo line · +91 00000 00000',
       fullNameLabel: 'Full Name',
       fullNamePlaceholder: 'e.g. Julian Vance',
       emailLabel: 'Private Email',
@@ -372,6 +383,17 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       disclaimerTitle: 'Portfolio Showcase Notice',
       disclaimerBody:
         'This website does not sell any products or services. We have created this website solely to showcase our website design and development skills. Please do not submit any private or sensitive personal information.',
+    },
+    quickContact: {
+      dockAriaLabel: 'Quick contact actions',
+      whatsapp: 'WhatsApp',
+      call: 'Call',
+      email: 'Email',
+      whatsappPrefill: 'Hello Dasaram, I would like to connect regarding your showcase.',
+      emailSubject: 'Inquiry — Dasaram Showcase',
+      emailBody: 'Hello Dasaram team,\n\nI visited your showcase website and wanted to reach out.',
+      socialKicker: 'Connect & Follow',
+      socialHeading: 'Official Social Channels',
     },
     pieceTranslations: {},
   },
@@ -492,8 +514,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       formHeading: 'ખાનગી પ્રવેશ અને ફિટિંગ વિનંતી',
       formDescription:
         'દરેક વિનંતીની સમીક્ષા અમારી સલોન સમિતિ દ્વારા વ્યક્તિગત રીતે કરવામાં આવે છે. મંજૂર સભ્યોને ખાનગી ફિટિંગ આમંત્રણ પાઠવવામાં આવે છે.',
-      directInquiries: 'સીધી પૂછપરછ · concierge@dasaram.house',
-      privateLine: 'ખાનગી લાઇન · +39 02 8941 0024',
+      directInquiries: 'ડેમો પૂછપરછ · demo@dasaram.example',
+      privateLine: 'ડેમો નંબર · +91 00000 00000',
       fullNameLabel: 'પૂરું નામ',
       fullNamePlaceholder: 'દા.ત. રાજવીર સિંહ',
       emailLabel: 'ખાનગી ઇમેઇલ',
@@ -579,6 +601,17 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       disclaimerTitle: 'મહત્વપૂર્ણ સૂચના · Portfolio Showcase Notice',
       disclaimerBody:
         'This website does not sell any products or services. We have created this website solely to showcase our website design and development skills. Please do not submit any private or sensitive personal information. (આ વેબસાઇટ કોઈપણ પ્રોડક્ટ કે સર્વિસ વેચતી નથી. અમે ફક્ત અમારી વેબસાઇટ બનાવવાની કુશળતા દર્શાવવા માટે આ વેબસાઇટ બનાવી છે, કૃપા કરીને અહીં કોઈ ખાનગી માહિતી આપવી નહીં.)',
+    },
+    quickContact: {
+      dockAriaLabel: 'ઝડપી સંપર્ક વિકલ્પો',
+      whatsapp: 'વોટ્સએપ',
+      call: 'કૉલ કરો',
+      email: 'ઇમેઇલ',
+      whatsappPrefill: 'નમસ્તે દશારામ, હું તમારી વેબસાઇટ વિશે સંપર્ક કરવા માંગું છું.',
+      emailSubject: 'પૂછપરછ — દશારામ',
+      emailBody: 'નમસ્તે દશારામ ટીમ,\n\nમેં તમારી વેબસાઇટ જોઈ અને સંપર્ક કરવા માંગું છું.',
+      socialKicker: 'જોડાઓ અને ફોલો કરો',
+      socialHeading: 'અમારા સોશિયલ મીડિયા',
     },
     pieceTranslations: {
       'outfit-01-obsidian-brocade-tuxedo': {
@@ -810,8 +843,8 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       formHeading: 'निजी प्रवेश एवं फिटिंग अनुरोध',
       formDescription:
         'प्रत्येक अनुरोध की समीक्षा हमारी सैलून सदस्यता समिति द्वारा व्यक्तिगत रूप से की जाती है। स्वीकृत संरक्षकों को निजी फिटिंग निमंत्रण भेजा जाता है।',
-      directInquiries: 'प्रत्यक्ष पूछताछ · concierge@dasaram.house',
-      privateLine: 'निजी संपर्क · +39 02 8941 0024',
+      directInquiries: 'डेमो पूछताछ · demo@dasaram.example',
+      privateLine: 'डेमो नंबर · +91 00000 00000',
       fullNameLabel: 'पूरा नाम',
       fullNamePlaceholder: 'उदा. देवव्रत सिंह',
       emailLabel: 'निजी ईमेल',
@@ -898,6 +931,17 @@ export const TRANSLATIONS: Record<Language, SiteTranslations> = {
       disclaimerTitle: 'महत्वपूर्ण सूचना · Portfolio Showcase Notice',
       disclaimerBody:
         'This website does not sell any products or services. We have created this website solely to showcase our website design and development skills. Please do not submit any private or sensitive personal information. (यह वेबसाइट कोई भी उत्पाद या सेवा नहीं बेचती है। हमने यह वेबसाइट केवल अपनी वेबसाइट डिज़ाइन और डेवलपमेंट कला प्रदर्शित करने के लिए बनाई है — कृपया इसमें कोई भी निजी जानकारी दर्ज न करें।)',
+    },
+    quickContact: {
+      dockAriaLabel: 'त्वरित संपर्क विकल्प',
+      whatsapp: 'व्हाट्सऐप',
+      call: 'कॉल करें',
+      email: 'ईमेल',
+      whatsappPrefill: 'नमस्ते दशाराम, मैं आपकी वेबसाइट के संबंध में संपर्क करना चाहता हूँ।',
+      emailSubject: 'पूछताछ — दशाराम',
+      emailBody: 'नमस्ते दशाराम टीम,\n\nमैंने आपकी वेबसाइट देखी और आपसे संपर्क करना चाहता हूँ।',
+      socialKicker: 'जुड़ें और फ़ॉलो करें',
+      socialHeading: 'आधिकारिक सोशल चैनल',
     },
     pieceTranslations: {
       'outfit-01-obsidian-brocade-tuxedo': {

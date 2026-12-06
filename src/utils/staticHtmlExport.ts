@@ -183,7 +183,7 @@ export function buildStaticDasaramHtml(uploadedPieces: CollectionPiece[] = []): 
     <div class="wrap">
       <div class="foot-row">
         <span>&copy; ${new Date().getFullYear()} Dasaram. All rights reserved.</span>
-        <span>concierge@dasaram.house</span>
+        <span>demo@dasaram.example</span>
       </div>
       <div style="margin-top:24px;padding:18px 20px;border:1px solid rgba(198,168,124,0.22);background:#0f0f10;font-size:12px;color:var(--muted);">
         <strong class="gold">Portfolio Showcase Notice:</strong> This website does not sell any products or services. We have created this website solely to showcase our website design and development skills. Please do not submit any private or sensitive personal information.

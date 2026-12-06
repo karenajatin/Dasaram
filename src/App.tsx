@@ -13,6 +13,8 @@ import { MembershipSection } from './components/MembershipSection';
 import { ContactFooterSection } from './components/ContactFooterSection';
 import { PieceDrawer } from './components/PieceDrawer';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
+import { FloatingContactDock } from './components/FloatingContactDock';
+import { FloatingSocialDock } from './components/FloatingSocialDock';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 
 function DasaramShell() {
@@ -154,6 +156,12 @@ function DasaramShell() {
         {/* 5. Contact Salons, Newsletter Dispatch & Minimal Footer with Showcase Disclaimer */}
         <ContactFooterSection uploadedPieces={uploadedPieces} />
       </main>
+
+      {/* Fixed Bottom-Left Social Media Dock (Instagram · Facebook · YouTube · X · LinkedIn) */}
+      <FloatingSocialDock />
+
+      {/* Fixed Bottom-Right Quick Contact Dock (WhatsApp · Call · Email) */}
+      <FloatingContactDock />
 
       {/* Slide-Over Piece Dossier Drawer */}
       <PieceDrawer
