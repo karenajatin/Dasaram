@@ -42,21 +42,21 @@ export const MembershipSection: React.FC<MembershipSectionProps> = ({ preselecte
   return (
     <section
       id="membership"
-      className="luxury-section-divider py-28 md:py-36 px-6 md:px-12 bg-[#0a0a0a]"
+      className="luxury-section-divider py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-12 bg-[#0a0a0a]"
     >
       <div className="max-w-[1320px] mx-auto">
-        <div className="max-w-2xl pb-16">
-          <p className="text-sm text-[#c6a87c] mb-3">{t.membership.kicker}</p>
-          <h2 className="font-serif text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.08] tracking-[-0.02em] text-[#edeae4] font-normal">
+        <div className="max-w-2xl pb-10 sm:pb-16">
+          <p className="text-xs sm:text-sm text-[#c6a87c] mb-2.5 sm:mb-3">{t.membership.kicker}</p>
+          <h2 className="font-serif text-[clamp(1.85rem,7vw,2.6rem)] sm:text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.1] sm:leading-[1.08] tracking-[-0.02em] text-[#edeae4] font-normal">
             {t.membership.heading}
           </h2>
-          <p className="mt-5 text-[15px] leading-[1.75] text-[#9a968e]">
+          <p className="mt-4 sm:mt-5 text-[14.5px] sm:text-[15px] leading-[1.72] sm:leading-[1.75] text-[#9a968e]">
             {t.membership.subtitle}
           </p>
         </div>
 
         {/* Two Stark Architectural Tier Panels */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
           {t.membership.tiers.map((tier, idx) => {
             const isSelected = selectedTier === tier.id;
             const isInner = tier.id === 'inner-circle';
@@ -66,25 +66,25 @@ export const MembershipSection: React.FC<MembershipSectionProps> = ({ preselecte
                 data-selected={isSelected}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="luxury-card p-8 md:p-11 flex flex-col justify-between"
+                className="luxury-card p-6 sm:p-8 md:p-11 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-4 text-xs text-[#8f8a81]">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-[#8f8a81]">
                     <span className="text-[#c6a87c]">{tier.allocation}</span>
-                    <span className="tabular-nums text-[#edeae4] text-sm">{tier.annualDues}</span>
+                    <span className="tabular-nums text-[#edeae4] text-sm font-medium">{tier.annualDues}</span>
                   </div>
 
-                  <h3 className="mt-4 font-serif text-3xl md:text-4xl text-[#edeae4] font-normal">
+                  <h3 className="mt-3 sm:mt-4 font-serif text-2xl sm:text-3xl md:text-4xl text-[#edeae4] font-normal">
                     {tier.name}
                   </h3>
 
-                  <p className="mt-4 text-sm leading-[1.75] text-[#9a968e]">{tier.summary}</p>
+                  <p className="mt-3 sm:mt-4 text-[13.5px] sm:text-sm leading-[1.72] sm:leading-[1.75] text-[#9a968e]">{tier.summary}</p>
 
-                  <ul className="mt-8 pt-7 luxury-rule-top space-y-4">
+                  <ul className="mt-6 sm:mt-8 pt-6 sm:pt-7 luxury-rule-top space-y-3.5 sm:space-y-4">
                     {tier.privileges.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-sm text-[#d4cfc6]">
+                      <li key={item} className="flex items-start gap-3 text-[13.5px] sm:text-sm text-[#d4cfc6]">
                         <span className="mt-1 text-[#c6a87c] shrink-0" aria-hidden="true">
                           <Check className="w-3.5 h-3.5" />
                         </span>
@@ -94,7 +94,7 @@ export const MembershipSection: React.FC<MembershipSectionProps> = ({ preselecte
                   </ul>
                 </div>
 
-                <div className="mt-10 pt-6 luxury-rule-top">
+                <div className="mt-8 sm:mt-10 pt-5 sm:pt-6 luxury-rule-top">
                   <button
                     type="button"
                     onClick={() => {
@@ -105,7 +105,7 @@ export const MembershipSection: React.FC<MembershipSectionProps> = ({ preselecte
                     }}
                     className={`${
                       isInner ? 'btn-luxury-primary' : 'btn-luxury-secondary'
-                    } w-full py-3.5 px-6 text-sm`}
+                    } w-full py-3.5 px-6 min-h-[48px] text-sm`}
                   >
                     {isSelected ? tier.selectedLabel : tier.selectLabel}
                   </button>
@@ -118,18 +118,18 @@ export const MembershipSection: React.FC<MembershipSectionProps> = ({ preselecte
         {/* Request Private Admission & Fitting Form */}
         <div
           id="membership-application"
-          className="mt-14 luxury-panel p-8 md:p-12"
+          className="mt-10 sm:mt-14 luxury-panel p-5 sm:p-8 md:p-12"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
             <div className="lg:col-span-5">
-              <p className="text-sm text-[#c6a87c] mb-3">{t.membership.formKicker}</p>
-              <h3 className="font-serif text-3xl text-[#edeae4] font-normal">
+              <p className="text-xs sm:text-sm text-[#c6a87c] mb-2.5 sm:mb-3">{t.membership.formKicker}</p>
+              <h3 className="font-serif text-2xl sm:text-3xl text-[#edeae4] font-normal">
                 {t.membership.formHeading}
               </h3>
-              <p className="mt-4 text-sm leading-[1.75] text-[#9a968e]">
+              <p className="mt-3 sm:mt-4 text-[13.5px] sm:text-sm leading-[1.72] sm:leading-[1.75] text-[#9a968e]">
                 {t.membership.formDescription}
               </p>
-              <div className="mt-8 pt-6 luxury-rule-top text-xs text-[#8f8a81] space-y-2">
+              <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 luxury-rule-top text-xs text-[#8f8a81] space-y-2">
                 <div>{t.membership.directInquiries}</div>
                 <div>{t.membership.privateLine}</div>
               </div>
@@ -249,13 +249,13 @@ export const MembershipSection: React.FC<MembershipSectionProps> = ({ preselecte
                   )}
 
                   <div className="pt-2 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex flex-col-reverse sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 sm:gap-4">
                       <span className="text-xs text-[#7c776e]">
                         {t.membership.confidentialNote}
                       </span>
                       <button
                         type="submit"
-                        className="btn-luxury-primary px-8 py-3.5 text-sm"
+                        className="btn-luxury-primary w-full sm:w-auto px-8 py-3.5 min-h-[48px] text-sm"
                       >
                         {t.membership.submitButton}
                       </button>
@@ -271,15 +271,15 @@ export const MembershipSection: React.FC<MembershipSectionProps> = ({ preselecte
         </div>
 
         {/* Attributable Press & Patron Notes (Claim-to-Proof Adjacency) */}
-        <div className="mt-20 pt-16 luxury-rule-top">
-          <p className="text-sm text-[#c6a87c] mb-10">{t.membership.pressHeading}</p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <div className="mt-14 sm:mt-20 pt-10 sm:pt-16 luxury-rule-top">
+          <p className="text-xs sm:text-sm text-[#c6a87c] mb-7 sm:mb-10">{t.membership.pressHeading}</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
             {t.membership.quotes.map((item) => (
               <figure key={item.id} className="flex flex-col justify-between">
-                <blockquote className="font-serif text-xl leading-relaxed text-[#dfd9cf] italic">
+                <blockquote className="font-serif text-lg sm:text-xl leading-relaxed text-[#dfd9cf] italic">
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>
-                <figcaption className="mt-6 pt-4 luxury-rule-top text-xs text-[#8f8a81]">
+                <figcaption className="mt-5 sm:mt-6 pt-4 luxury-rule-top text-xs text-[#8f8a81]">
                   <div className="text-[#edeae4] font-medium">{item.author}</div>
                   <div className="mt-0.5">
                     {item.role} · {item.organization}

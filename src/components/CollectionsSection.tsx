@@ -253,23 +253,23 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
   return (
     <section
       id="collections"
-      className="luxury-section-divider py-28 md:py-36 px-6 md:px-12 bg-[#0a0a0a]"
+      className="luxury-section-divider py-16 sm:py-24 md:py-36 px-4 sm:px-6 md:px-12 bg-[#0a0a0a]"
     >
       <div className="max-w-[1320px] mx-auto">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-14 luxury-rule-bottom">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-9 sm:pb-14 luxury-rule-bottom">
           <div className="max-w-xl">
-            <p className="text-sm text-[#c6a87c] mb-3">{t.collections.kicker}</p>
-            <h2 className="font-serif text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.08] tracking-[-0.02em] text-[#edeae4] font-normal">
+            <p className="text-xs sm:text-sm text-[#c6a87c] mb-2.5 sm:mb-3">{t.collections.kicker}</p>
+            <h2 className="font-serif text-[clamp(1.85rem,7vw,2.6rem)] sm:text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.1] sm:leading-[1.08] tracking-[-0.02em] text-[#edeae4] font-normal">
               {t.collections.heading}
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
-            {/* Functional category filter buttons */}
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full lg:w-auto">
+            {/* Functional category filter buttons — single-row scrollable rail on mobile */}
             <div
               role="tablist"
               aria-label="Filter collection editions"
-              className="luxury-segment-group"
+              className="luxury-segment-group flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar max-w-full"
             >
               {availableCategories.map((category) => {
                 const isActive = activeCategory === category;
@@ -281,7 +281,7 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
                     aria-selected={isActive}
                     data-active={isActive}
                     onClick={() => setActiveCategory(category)}
-                    className="luxury-segment-btn px-4 py-2 text-xs"
+                    className="luxury-segment-btn px-3.5 sm:px-4 py-2 text-xs min-h-[38px]"
                   >
                     {t.collections.categories[category]}
                   </button>
@@ -292,7 +292,7 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
             <button
               type="button"
               onClick={() => setUploaderOpen((prev) => !prev)}
-              className="btn-luxury-secondary px-4.5 py-2.5 text-xs text-[#e2caa0]"
+              className="btn-luxury-secondary w-full sm:w-auto px-4.5 py-2.5 min-h-[42px] text-xs text-[#e2caa0]"
             >
               <Upload className="w-3.5 h-3.5 text-[#c6a87c]" />
               <span>
@@ -304,7 +304,7 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
 
         {/* Expandable Multi-Photo Outfit Uploader & AI Curator */}
         {uploaderOpen && (
-          <div className="mt-10 luxury-panel-accent p-7 md:p-9">
+          <div className="mt-8 sm:mt-10 luxury-panel-accent p-5 sm:p-7 md:p-9">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 luxury-rule-bottom">
               <div>
                 <h3 className="font-serif text-2xl text-[#edeae4] font-normal">
@@ -459,7 +459,7 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
         )}
 
         {/* Asymmetric 12-column architectural grid */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div className="mt-9 sm:mt-14 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
           {visiblePieces.map((piece, index) => {
             const colClass =
               activeCategory !== 'All'
@@ -475,10 +475,10 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
                 key={piece.id}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 0.1 }}
                 transition={{
-                  duration: 0.55,
-                  delay: (index % 2) * 0.08,
+                  duration: 0.5,
+                  delay: (index % 2) * 0.06,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 onClick={() => onSelectPiece(piece)}
@@ -495,7 +495,9 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
                 {/* Original Outfit Photo inside Designer Gold Ornamental Frame, or Architectural Line-Art */}
                 <div
                   className={`relative w-full bg-gradient-to-b from-[#0f0f11] to-[#09090a] border-b border-[#edeae4]/[0.06] flex items-center justify-center overflow-hidden ${
-                    piece.imageUrl ? 'h-[430px] md:h-[490px] p-3.5 sm:p-4' : 'h-64 md:h-72 p-8'
+                    piece.imageUrl
+                      ? 'aspect-[4/5] sm:aspect-auto sm:h-[440px] md:h-[490px] p-2.5 sm:p-4'
+                      : 'h-60 md:h-72 p-6 sm:p-8'
                   }`}
                 >
                   {piece.imageUrl ? (
@@ -516,31 +518,31 @@ export const CollectionsSection: React.FC<CollectionsSectionProps> = ({
                 </div>
 
                 {/* Editorial Piece Metadata */}
-                <div className="p-7 md:p-8 flex flex-col justify-between flex-1">
+                <div className="p-5 sm:p-7 md:p-8 flex flex-col justify-between flex-1">
                   <div>
-                    <div className="flex items-center justify-between gap-4 text-xs text-[#8f8a81]">
-                      <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1.5 text-[11px] sm:text-xs text-[#8f8a81]">
+                      <div className="flex flex-wrap items-center gap-x-1.5 sm:gap-x-2 gap-y-0.5">
                         <span className="text-[#c6a87c] tabular-nums">{piece.edition}</span>
                         <span aria-hidden="true">·</span>
                         <span>{t.collections.categories[piece.category]}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{piece.allocation}</span>
+                        <span aria-hidden="true" className="hidden sm:inline">·</span>
+                        <span className="hidden sm:inline">{piece.allocation}</span>
                       </div>
-                      <span className="text-[15px] text-[#edeae4] tabular-nums font-medium">
+                      <span className="text-[15px] text-[#edeae4] tabular-nums font-medium whitespace-nowrap">
                         {piece.price}
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-serif text-2xl md:text-[28px] leading-snug text-[#edeae4] font-normal group-hover:text-[#e2caa0] transition-colors">
+                    <h3 className="mt-3 sm:mt-4 font-serif text-[22px] sm:text-2xl md:text-[28px] leading-snug text-[#edeae4] font-normal group-hover:text-[#e2caa0] transition-colors">
                       {t.pieceTranslations[piece.id]?.name ?? piece.name}
                     </h3>
 
-                    <p className="mt-3 text-sm leading-[1.7] text-[#9a968e] max-w-lg">
+                    <p className="mt-2.5 sm:mt-3 text-[13.5px] sm:text-sm leading-[1.68] sm:leading-[1.7] text-[#9a968e] max-w-lg">
                       {t.pieceTranslations[piece.id]?.tagline ?? piece.tagline}
                     </p>
                   </div>
 
-                  <div className="mt-7 pt-5 luxury-rule-top flex items-center justify-between text-xs tracking-[0.04em] text-[#c6a87c] group-hover:text-[#e2caa0] transition-colors">
+                  <div className="mt-5 sm:mt-7 pt-4 sm:pt-5 luxury-rule-top flex items-center justify-between text-xs tracking-[0.04em] text-[#c6a87c] group-hover:text-[#e2caa0] transition-colors">
                     <span>{t.collections.inspectDossier}</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>

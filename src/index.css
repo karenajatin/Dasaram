@@ -60,6 +60,15 @@
     background-color: var(--ds-obsidian);
     color: var(--ds-ivory);
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
   h1,

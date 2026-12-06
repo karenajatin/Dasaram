@@ -25,21 +25,21 @@ const SHOWROOM_STATES: CameraChoreographyState[] = [
   {
     desktopPos: [2.25, 2.28, 4.95],
     desktopTarget: [-0.42, 1.68, 0.0],
-    mobilePos: [1.55, 2.15, 5.55],
-    mobileTarget: [0.0, 1.66, 0.0],
+    mobilePos: [0.95, 2.02, 4.85],
+    mobileTarget: [0.0, 1.62, 0.0],
   },
   // 1: Elevated Brocade Lapel, Tie Pin & Pocket Chain Study
   {
     desktopPos: [1.72, 2.52, 3.65],
     desktopTarget: [-0.28, 1.94, 0.05],
-    mobilePos: [1.15, 2.42, 4.35],
-    mobileTarget: [0.0, 1.88, 0.05],
+    mobilePos: [0.75, 2.32, 3.95],
+    mobileTarget: [0.0, 1.84, 0.05],
   },
   // 2: Low Architectural Silhouette & Draped Hem Sweep
   {
     desktopPos: [2.75, 1.62, 4.55],
     desktopTarget: [-0.45, 1.56, 0.0],
-    mobilePos: [1.85, 1.55, 5.25],
+    mobilePos: [1.25, 1.56, 4.65],
     mobileTarget: [0.0, 1.54, 0.0],
   },
 ];
@@ -107,7 +107,7 @@ export const CoutureMonolithScene: React.FC<CoutureMonolithSceneProps> = ({
 
     let width = container.clientWidth || window.innerWidth;
     let height = container.clientHeight || window.innerHeight;
-    let isDesktop = width >= 1024;
+    let isDesktop = window.innerWidth >= 1024;
 
     renderer.setSize(width, height);
     renderer.domElement.style.display = 'block';
@@ -120,7 +120,7 @@ export const CoutureMonolithScene: React.FC<CoutureMonolithSceneProps> = ({
     scene.fog = new THREE.FogExp2(0x0a0a0a, 0.056);
 
     const initialState = SHOWROOM_STATES[0];
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 65);
+    const camera = new THREE.PerspectiveCamera(isDesktop ? 36 : 38, width / height, 0.1, 65);
     camera.position.set(...(isDesktop ? initialState.desktopPos : initialState.mobilePos));
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -132,6 +132,9 @@ export const CoutureMonolithScene: React.FC<CoutureMonolithSceneProps> = ({
     controls.maxDistance = 7.6;
     controls.minPolarAngle = Math.PI * 0.2;
     controls.maxPolarAngle = Math.PI * 0.54;
+    // Keep vertical scrolling fluid on mobile touchscreens while preserving desktop 3D orbit interaction
+    controls.enabled = isDesktop;
+    renderer.domElement.style.touchAction = isDesktop ? 'none' : 'pan-y';
     controls.update();
 
     // Track user interaction so OrbitControls always yields gracefully & resumes idle choreography cleanly
@@ -224,9 +227,12 @@ export const CoutureMonolithScene: React.FC<CoutureMonolithSceneProps> = ({
       if (!container) return;
       width = container.clientWidth || window.innerWidth;
       height = container.clientHeight || window.innerHeight;
-      isDesktop = width >= 1024;
+      isDesktop = window.innerWidth >= 1024;
       applyResponsivePlacement();
-      camera.aspect = width / height;
+      controls.enabled = isDesktop;
+      renderer.domElement.style.touchAction = isDesktop ? 'none' : 'pan-y';
+      camera.fov = isDesktop ? 36 : 38;
+      camera.aspect = width / Math.max(height, 1);
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
     };
@@ -398,66 +404,77 @@ export const CoutureMonolithScene: React.FC<CoutureMonolithSceneProps> = ({
   return (
     <section
       id="hero"
-      className="luxury-section-divider relative w-full min-h-screen overflow-hidden bg-[#0a0a0a]"
+      className="luxury-section-divider relative w-full lg:min-h-screen overflow-hidden bg-[#0a0a0a] flex flex-col lg:block pt-16 lg:pt-0"
     >
       {/* Subtle slow-drifting ambient champagne glow behind 3D stage */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-1/4 h-[34rem] w-[34rem] rounded-full ambient-champagne-drift"
+        className="pointer-events-none absolute -top-24 right-1/4 h-[26rem] w-[26rem] lg:h-[34rem] lg:w-[34rem] rounded-full ambient-champagne-drift"
         style={{
           background:
             'radial-gradient(circle, rgba(198,168,124,0.16) 0%, rgba(198,168,124,0.03) 45%, transparent 72%)',
         }}
       />
 
-      {/* Dedicated isolated WebGL canvas container (stable mount, no controls clutter) */}
-      <div ref={mountRef} className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing" />
+      {/* Dedicated 3D Couture Stage: clean top showcase on mobile, full-bleed stage on desktop */}
+      <div className="relative w-full h-[46vh] min-h-[300px] max-h-[420px] lg:absolute lg:inset-0 lg:h-full lg:max-h-none">
+        <div
+          ref={mountRef}
+          className="absolute inset-0 w-full h-full lg:cursor-grab lg:active:cursor-grabbing"
+        />
 
-      {/* Graceful fallback if WebGL is unavailable */}
-      {webglUnavailable && (
-        <div className="absolute inset-0 flex items-center justify-end pr-16 pointer-events-none">
-          <svg
-            viewBox="0 0 320 480"
-            className="w-72 h-auto opacity-60"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M160 40 L220 96 L195 210 L235 420 L85 420 L125 210 L100 96 Z"
-              stroke="#c6a87c"
-              strokeWidth="1"
-            />
-            <circle cx="160" cy="210" r="110" stroke="#c6a87c" strokeOpacity="0.35" strokeWidth="0.75" />
-          </svg>
-        </div>
-      )}
+        {/* Graceful fallback if WebGL is unavailable */}
+        {webglUnavailable && (
+          <div className="absolute inset-0 flex items-center justify-center lg:justify-end lg:pr-16 pointer-events-none">
+            <svg
+              viewBox="0 0 320 480"
+              className="w-48 lg:w-72 h-auto opacity-60"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M160 40 L220 96 L195 210 L235 420 L85 420 L125 210 L100 96 Z"
+                stroke="#c6a87c"
+                strokeWidth="1"
+              />
+              <circle cx="160" cy="210" r="110" stroke="#c6a87c" strokeOpacity="0.35" strokeWidth="0.75" />
+            </svg>
+          </div>
+        )}
 
-      {/* Measured contrast scrim on left so editorial typography remains razor-legible over 3D scene */}
+        {/* Mobile bottom vignette seamlessly melting the 3D stage into editorial obsidian */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none lg:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/65 to-transparent"
+        />
+      </div>
+
+      {/* Desktop-only left contrast scrim so typography stays razor-legible over full-bleed 3D scene */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[60%] bg-gradient-to-r from-[#0a0a0a]/95 via-[#0a0a0a]/68 to-transparent"
+        className="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-[60%] bg-gradient-to-r from-[#0a0a0a]/95 via-[#0a0a0a]/68 to-transparent"
       />
 
       {/* Semantic Editorial Foreground Content */}
-      <div className="relative z-10 max-w-[1320px] mx-auto px-6 md:px-12 min-h-screen flex flex-col justify-center pt-28 pb-24 pointer-events-none">
-        <div className="max-w-xl pointer-events-auto">
-          <p className="text-sm text-[#c6a87c] tracking-[0.06em] mb-6">
+      <div className="relative z-10 max-w-[1320px] w-full mx-auto px-5 sm:px-6 md:px-12 pb-14 pt-1 lg:min-h-screen flex flex-col justify-center lg:pt-28 lg:pb-24 lg:pointer-events-none">
+        <div className="max-w-xl lg:pointer-events-auto">
+          <p className="text-xs sm:text-sm text-[#c6a87c] tracking-[0.05em] mb-3.5 lg:mb-6">
             {t.hero.kicker}
           </p>
 
-          <h1 className="font-serif text-[clamp(2.75rem,5.4vw,5rem)] leading-[1.03] tracking-[-0.025em] text-[#edeae4] font-normal">
+          <h1 className="font-serif text-[clamp(2.1rem,8.4vw,3.1rem)] lg:text-[clamp(3.25rem,5.4vw,5rem)] leading-[1.08] lg:leading-[1.03] tracking-[-0.02em] lg:tracking-[-0.025em] text-[#edeae4] font-normal">
             {t.hero.headline}
           </h1>
 
-          <p className="mt-7 text-[15px] md:text-base leading-[1.75] text-[#a5a096] max-w-md">
+          <p className="mt-4 lg:mt-7 text-[14.5px] sm:text-[15px] md:text-base leading-[1.72] lg:leading-[1.75] text-[#a5a096] max-w-md">
             {t.hero.description}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-7">
+          <div className="mt-7 lg:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 sm:gap-7">
             <button
               type="button"
               onClick={onEnterHouse}
-              className="btn-luxury-primary px-9 py-4 text-sm"
+              className="btn-luxury-primary w-full sm:w-auto px-8 lg:px-9 py-3.5 lg:py-4 text-sm min-h-[48px]"
             >
               {t.hero.enterHouse}
             </button>
@@ -465,7 +482,7 @@ export const CoutureMonolithScene: React.FC<CoutureMonolithSceneProps> = ({
             <button
               type="button"
               onClick={onRequestAccess}
-              className="btn-luxury-link text-sm"
+              className="btn-luxury-link self-start sm:self-auto text-sm py-1"
             >
               {t.hero.requestAccess}
             </button>

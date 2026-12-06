@@ -1,5 +1,5 @@
-import React from 'react';
-import { Phone, Mail } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Phone, Mail, MessageCircle, X } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 // Explicitly non-routable / RFC-reserved demo contact values so no real person is called, messaged, or emailed.
@@ -26,6 +26,28 @@ const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-[18px] 
 
 export const FloatingContactDock: React.FC = () => {
   const { t } = useLanguage();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const handleOutside = (e: MouseEvent | TouchEvent) => {
+      if (mobileRef.current && !mobileRef.current.contains(e.target as Node)) {
+        setMobileOpen(false);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('touchstart', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('touchstart', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [mobileOpen]);
 
   const whatsappMessage = encodeURIComponent(t.quickContact.whatsappPrefill);
   const emailSubject = encodeURIComponent(t.quickContact.emailSubject);
@@ -65,37 +87,86 @@ export const FloatingContactDock: React.FC = () => {
   ];
 
   return (
-    <aside
-      aria-label={t.quickContact.dockAriaLabel}
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2 sm:gap-2.5"
-    >
-      {actions.map((action) => (
-        <a
-          key={action.id}
-          href={action.href}
-          target={action.external ? '_blank' : undefined}
-          rel={action.external ? 'noopener noreferrer' : undefined}
-          aria-label={`${action.label} (${action.detail})`}
-          title={`${action.label} — ${action.detail}`}
-          className={`group relative inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-[3px] bg-gradient-to-b from-[#1a1815]/95 to-[#0c0c0e]/95 border border-[#c6a87c]/42 text-[#d8bf95] shadow-[inset_0_1px_0_rgba(237,234,228,0.1),0_10px_28px_-10px_rgba(0,0,0,0.88)] backdrop-blur-md transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:scale-95 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#e2caa0] focus-visible:outline-offset-2 ${action.accentClass}`}
-        >
-          {/* Subtle champagne top-edge glint */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-[18%] right-[18%] h-px bg-gradient-to-r from-transparent via-[#e2caa0]/65 to-transparent opacity-45 group-hover:opacity-100 transition-opacity duration-200"
-          />
-
-          {/* Desktop hover label tooltip (revealed smoothly to the left) */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none hidden sm:inline-flex items-center gap-2 absolute right-[calc(100%+10px)] top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-[3px] bg-[#101012]/96 border border-[#c6a87c]/35 text-xs tracking-[0.04em] text-[#edeae4] whitespace-nowrap shadow-[0_12px_28px_-12px_rgba(0,0,0,0.9)] opacity-0 translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200"
+    <>
+      {/* Desktop: Always-visible luxury vertical stack at bottom-right */}
+      <aside
+        aria-label={t.quickContact.dockAriaLabel}
+        className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-2.5"
+      >
+        {actions.map((action) => (
+          <a
+            key={action.id}
+            href={action.href}
+            target={action.external ? '_blank' : undefined}
+            rel={action.external ? 'noopener noreferrer' : undefined}
+            aria-label={`${action.label} (${action.detail})`}
+            title={`${action.label} — ${action.detail}`}
+            className={`group relative inline-flex items-center justify-center w-11 h-11 rounded-[3px] bg-gradient-to-b from-[#1a1815]/95 to-[#0c0c0e]/95 border border-[#c6a87c]/42 text-[#d8bf95] shadow-[inset_0_1px_0_rgba(237,234,228,0.1),0_10px_28px_-10px_rgba(0,0,0,0.88)] backdrop-blur-md transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 active:scale-95 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#e2caa0] focus-visible:outline-offset-2 ${action.accentClass}`}
           >
-            <span className="font-medium text-[#e2caa0]">{action.label}</span>
-          </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 left-[18%] right-[18%] h-px bg-gradient-to-r from-transparent via-[#e2caa0]/65 to-transparent opacity-45 group-hover:opacity-100 transition-opacity duration-200"
+            />
 
-          {action.icon}
-        </a>
-      ))}
-    </aside>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none inline-flex items-center gap-2 absolute right-[calc(100%+10px)] top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-[3px] bg-[#101012]/96 border border-[#c6a87c]/35 text-xs tracking-[0.04em] text-[#edeae4] whitespace-nowrap shadow-[0_12px_28px_-12px_rgba(0,0,0,0.9)] opacity-0 translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-200"
+            >
+              <span className="font-medium text-[#e2caa0]">{action.label}</span>
+            </span>
+
+            {action.icon}
+          </a>
+        ))}
+      </aside>
+
+      {/* Mobile: Sleek collapsible luxury speed-dial at bottom-right (keeps viewport unobstructed) */}
+      <aside
+        ref={mobileRef}
+        aria-label={t.quickContact.dockAriaLabel}
+        className="md:hidden fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2.5"
+      >
+        {mobileOpen && (
+          <div className="flex flex-col items-end gap-2 mb-1">
+            {actions.map((action) => (
+              <a
+                key={`mobile-${action.id}`}
+                href={action.href}
+                target={action.external ? '_blank' : undefined}
+                rel={action.external ? 'noopener noreferrer' : undefined}
+                onClick={() => setMobileOpen(false)}
+                aria-label={`${action.label} (${action.detail})`}
+                className="inline-flex items-center gap-3 pl-4 pr-3 h-11 rounded-[3px] bg-[#121110]/96 border border-[#c6a87c]/48 text-[#edeae4] shadow-[0_14px_30px_-10px_rgba(0,0,0,0.92)] backdrop-blur-md active:scale-95 transition-transform"
+              >
+                <span className="text-xs font-medium tracking-[0.04em] text-[#e2caa0] whitespace-nowrap">
+                  {action.label}
+                </span>
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-[2px] bg-[#1c1a16] border border-[#c6a87c]/30 text-[#e2caa0]">
+                  {action.icon}
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-label={t.quickContact.dockAriaLabel}
+          className={`relative inline-flex items-center justify-center w-12 h-12 rounded-[3px] border backdrop-blur-md transition-all duration-200 active:scale-95 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#e2caa0] focus-visible:outline-offset-2 ${
+            mobileOpen
+              ? 'bg-[#171512]/96 border-[#e2caa0]/75 text-[#e2caa0] shadow-[0_12px_28px_-10px_rgba(0,0,0,0.9)]'
+              : 'bg-gradient-to-br from-[#dcc196] via-[#c6a87c] to-[#ad8c5d] border-[#f0dbb4]/80 text-[#0b0a09] shadow-[inset_0_1px_0_rgba(255,250,240,0.5),0_12px_28px_-10px_rgba(198,168,124,0.45)]'
+          }`}
+        >
+          {mobileOpen ? (
+            <X className="w-5 h-5" strokeWidth={1.9} />
+          ) : (
+            <MessageCircle className="w-5 h-5" strokeWidth={1.9} />
+          )}
+        </button>
+      </aside>
+    </>
   );
 };

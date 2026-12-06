@@ -54,11 +54,11 @@ function DasaramShell() {
     <div className="min-h-screen bg-[#0a0a0a] text-[#edeae4]">
       {/* Solid Obsidian Top Bar with Brand, Navigation, Language Switcher, and Request Access */}
       <header className="luxury-header-bar top-0 inset-x-0 z-40">
-        <div className="max-w-[1320px] mx-auto h-16 md:h-20 px-6 md:px-12 flex items-center justify-between gap-6">
+        <div className="max-w-[1320px] mx-auto h-16 md:h-20 px-4 sm:px-6 md:px-12 flex items-center justify-between gap-3 sm:gap-6">
           {/* Zone 1: Single-element Brand Wordmark */}
           <a
             href="#hero"
-            className="font-serif text-2xl md:text-[27px] tracking-[0.06em] text-[#edeae4] hover:text-[#e2caa0] transition-colors whitespace-nowrap shrink-0"
+            className="font-serif text-[22px] sm:text-2xl md:text-[27px] tracking-[0.06em] text-[#edeae4] hover:text-[#e2caa0] transition-colors whitespace-nowrap shrink-0"
           >
             {t.brandName}
           </a>
@@ -80,7 +80,7 @@ function DasaramShell() {
           </nav>
 
           {/* Zone 3: Language Switcher + Primary Action (+ mobile menu icon on small screens) */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <LanguageSwitcher />
 
             <button
@@ -96,37 +96,45 @@ function DasaramShell() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
               aria-expanded={mobileMenuOpen}
-              className="btn-luxury-icon md:hidden p-2.5"
+              className="btn-luxury-icon md:hidden w-10 h-10 p-0"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Drawer Navigation */}
+        {/* Mobile Drawer Navigation with Luxury Dimmed Backdrop */}
         {mobileMenuOpen && (
-          <nav
-            aria-label="Mobile navigation"
-            className="md:hidden bg-[#0c0c0e] luxury-rule-top px-6 py-5 flex flex-col gap-1 text-sm text-[#c7c2b8]"
-          >
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-3 luxury-rule-bottom last:bg-none hover:text-[#e2caa0] transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-            <button
-              type="button"
-              onClick={() => scrollToSection('membership-application')}
-              className="btn-luxury-secondary mt-3 w-full py-2.5 text-xs"
+          <>
+            <div
+              aria-hidden="true"
+              onClick={() => setMobileMenuOpen(false)}
+              className="md:hidden fixed inset-x-0 top-16 bottom-0 bg-black/75 backdrop-blur-sm z-30"
+            />
+            <nav
+              aria-label="Mobile navigation"
+              className="md:hidden relative z-40 bg-[#0d0d0f] luxury-rule-top border-b border-[#c6a87c]/25 px-5 py-5 flex flex-col gap-1 text-[15px] text-[#d4cfc6] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.95)]"
             >
-              {t.nav.requestAccess}
-            </button>
-          </nav>
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="py-3.5 min-h-[48px] flex items-center justify-between luxury-rule-bottom last:bg-none hover:text-[#e2caa0] transition-colors"
+                >
+                  <span>{link.label}</span>
+                  <span className="text-xs text-[#c6a87c]/70" aria-hidden="true">→</span>
+                </a>
+              ))}
+              <button
+                type="button"
+                onClick={() => scrollToSection('membership-application')}
+                className="btn-luxury-primary mt-4 w-full py-3.5 min-h-[48px] text-xs"
+              >
+                {t.nav.requestAccess}
+              </button>
+            </nav>
+          </>
         )}
       </header>
 

@@ -37,10 +37,13 @@ export const LanguageSwitcher: React.FC = () => {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`${t.nav.languageLabel}: ${currentOption.nativeLabel}`}
-        className="btn-luxury-ghost px-3.5 py-2 text-xs text-[#e2caa0] gap-2"
+        className="btn-luxury-ghost px-2.5 sm:px-3.5 h-10 sm:h-auto sm:py-2 text-xs text-[#e2caa0] gap-1.5 sm:gap-2"
       >
         <Globe className="w-3.5 h-3.5 text-[#c6a87c] shrink-0" />
-        <span className={`whitespace-nowrap ${currentOption.fontClass}`}>
+        <span className={`whitespace-nowrap sm:hidden ${currentOption.fontClass}`}>
+          {currentOption.shortLabel}
+        </span>
+        <span className={`whitespace-nowrap hidden sm:inline ${currentOption.fontClass}`}>
           {currentOption.nativeLabel}
         </span>
         <ChevronDown

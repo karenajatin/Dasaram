@@ -28,14 +28,26 @@ export const OrnamentalGoldFrame: React.FC<OrnamentalGoldFrameProps> = ({
   const goldDeepId = `ds-gold-deep-${uid}`;
   const gemGradId = `ds-gem-${uid}`;
 
-  const cornerDim = size === 'compact' ? 'w-12 h-12' : 'w-14 h-14 sm:w-16 sm:h-16';
-  const claspDim = size === 'compact' ? 'w-6 h-6' : 'w-7 h-7 sm:w-8 sm:h-8';
-  const outerRailInset = size === 'compact' ? 'inset-[6px]' : 'inset-[7px] sm:inset-[8px]';
-  const innerRailInset = size === 'compact' ? 'inset-[10.5px]' : 'inset-[12.5px] sm:inset-[14.5px]';
+  const cornerDim =
+    size === 'compact'
+      ? 'w-10 h-10 sm:w-12 sm:h-12'
+      : 'w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16';
+  const claspDim =
+    size === 'compact'
+      ? 'w-5 h-5 sm:w-6 sm:h-6'
+      : 'w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8';
+  const outerRailInset =
+    size === 'compact'
+      ? 'inset-[5px] sm:inset-[6px]'
+      : 'inset-[5.5px] sm:inset-[7px] md:inset-[8px]';
+  const innerRailInset =
+    size === 'compact'
+      ? 'inset-[9px] sm:inset-[10.5px]'
+      : 'inset-[10px] sm:inset-[12.5px] md:inset-[14.5px]';
   const matPadding =
     size === 'compact'
-      ? 'p-[22px]'
-      : 'p-[26px] sm:p-[30px]';
+      ? 'p-[16px] sm:p-[22px]'
+      : 'p-[18px] sm:p-[26px] md:p-[30px]';
 
   const CornerOrnament = ({
     positionClass,
