@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-midnight: #070913;
+  --color-midnight-surface: #0E1224;
+  --color-midnight-elevated: #151B32;
+  --color-platinum: #E4EAF3;
+  --color-platinum-bright: #F7FAFF;
+  --color-silver-muted: #A9B5C9;
+  --color-gold: #F2C86A;
+  --color-gold-bright: #FFE4A0;
+  --color-gold-deep: #C4963D;
+  --color-crimson: #D9234B;
+  --color-crimson-bright: #FB5878;
+  --color-sapphire: #2563EB;
+  --color-sapphire-bright: #60A5FA;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #070913;
+    color: #F1F5FA;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #F2C86A;
+    outline-offset: 3px;
+  }
+}
+
+.royal-gold-platinum-text {
+  background: linear-gradient(
+    102deg,
+    #FFFFFF 0%,
+    #E6EEF9 24%,
+    #FFE5A3 54%,
+    #F2C86A 78%,
+    #FFFFFF 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.royal-prism-line {
+  background: linear-gradient(
+    90deg,
+    rgba(59, 130, 246, 0.85) 0%,
+    rgba(228, 234, 243, 0.7) 26%,
+    rgba(242, 200, 106, 0.95) 50%,
+    rgba(228, 234, 243, 0.7) 74%,
+    rgba(244, 63, 94, 0.85) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
