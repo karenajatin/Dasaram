@@ -37,7 +37,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#070913] text-[#F1F5FA]">
+    <div className="relative flex min-h-screen flex-col bg-[#05060C] text-[#F1F5FA]">
       <CursorLightShade ambience={ambience} />
       <Navbar onCycleAmbience={handleCycleAmbience} />
 
