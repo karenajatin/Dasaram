@@ -2,13 +2,20 @@ import { useEffect, useState } from 'react';
 import { CursorLightShade } from './components/CursorLightShade';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { ShowcaseGrid } from './components/ShowcaseGrid';
 import { Footer } from './components/Footer';
-import { AMBIENCE_MODES, type AmbienceMode } from './data/studioData';
+import { ResilientImage } from './components/ResilientImage';
+import {
+  AMBIENCE_MODES,
+  BRAND_NAME,
+  MAISON_ARTWORK,
+  type AmbienceMode,
+} from './data/studioData';
 
 export default function App() {
-  const [ambience, setAmbience] = useState<AmbienceMode>('imperial');
+  // Default to the 2nd glow mode (Royal Sapphire)
+  const [ambience, setAmbience] = useState<AmbienceMode>('sapphire');
 
-  // Set canonical and OpenGraph URL dynamically for search indexing
   useEffect(() => {
     const currentUrl = window.location.origin + window.location.pathname;
 
@@ -37,12 +44,32 @@ export default function App() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#05060C] text-[#F1F5FA]">
+    <div className="relative isolate flex min-h-screen flex-col bg-[#05060C] text-[#F1F5FA]">
+      {/* Restored Architectural Vault Background (Fixed cleanly behind everything) */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <ResilientImage
+          src={MAISON_ARTWORK.heroUrl}
+          alt={MAISON_ARTWORK.heroAlt}
+          fallbackTitle={BRAND_NAME}
+          className="h-full w-full scale-[1.02] object-cover object-center opacity-55"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 74% at 50% 42%, rgba(7, 10, 22, 0.56) 0%, rgba(5, 6, 12, 0.84) 68%, rgba(5, 6, 12, 0.96) 100%)',
+          }}
+        />
+      </div>
+
+      {/* Background Cursor Glow (Sits above vault background, strictly behind foreground text & cards) */}
       <CursorLightShade ambience={ambience} />
+
       <Navbar onCycleAmbience={handleCycleAmbience} />
 
       <main className="relative z-10 flex-1">
         <HeroSection ambience={ambience} />
+        <ShowcaseGrid />
       </main>
 
       <Footer />

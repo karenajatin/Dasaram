@@ -126,7 +126,7 @@ export function CursorLightShade({ ambience }: CursorLightShadeProps) {
     <div
       ref={wrapperRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-30 overflow-hidden opacity-0 transition-opacity duration-500"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-0 transition-opacity duration-500"
     >
       <div
         ref={outerLeftRef}
