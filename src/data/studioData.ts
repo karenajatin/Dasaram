@@ -1,3 +1,5 @@
+import heroVaultImage from '../assets/images/hero_sovereign_maison_1796752339580.jpg';
+
 export type AmbienceMode = 'imperial' | 'sapphire' | 'crimson';
 
 export interface ClientWebsite {
@@ -13,7 +15,7 @@ export interface ClientWebsite {
 export const BRAND_NAME = 'Dasaram for Business';
 
 export const MAISON_ARTWORK = {
-  heroUrl: '/src/assets/images/hero_sovereign_maison_1796752339580.jpg',
+  heroUrl: heroVaultImage,
   heroAlt:
     'Monumental dark architectural vault with brushed gold and polished silver curves illuminated by sapphire blue and ruby crimson reflections',
 };
