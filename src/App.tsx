@@ -2,19 +2,24 @@ import { useEffect, useState } from 'react';
 import { CursorLightShade } from './components/CursorLightShade';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { ShowcaseGrid } from './components/ShowcaseGrid';
+import { BusinessInquiryForm } from './components/BusinessInquiryForm';
+import { LegalInfoModal } from './components/LegalInfoModal';
 import { Footer } from './components/Footer';
 import { ResilientImage } from './components/ResilientImage';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { recordSiteVisit } from './firebase';
 import {
   AMBIENCE_MODES,
   BRAND_NAME,
   MAISON_ARTWORK,
   type AmbienceMode,
 } from './data/studioData';
+import type { LegalPageId } from './data/sitePolicies';
 
-export default function App() {
+function AppShell() {
   // Default to the 2nd glow mode (Royal Sapphire)
   const [ambience, setAmbience] = useState<AmbienceMode>('sapphire');
+  const [legalPage, setLegalPage] = useState<LegalPageId | null>(null);
 
   useEffect(() => {
     const currentUrl = window.location.origin + window.location.pathname;
@@ -34,12 +39,23 @@ export default function App() {
       document.head.appendChild(ogUrl);
     }
     ogUrl.content = currentUrl;
+
+    // Silently record one anonymized visit per session for the owner's analytics panel
+    void recordSiteVisit();
   }, []);
 
   const handleCycleAmbience = () => {
     setAmbience((prev) => {
       const idx = AMBIENCE_MODES.findIndex((mode) => mode.id === prev);
       return AMBIENCE_MODES[(idx + 1) % AMBIENCE_MODES.length].id;
+    });
+  };
+
+  const handleJumpToForm = () => {
+    setLegalPage(null);
+    window.requestAnimationFrame(() => {
+      const el = document.getElementById('inquiry-form');
+      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   };
 
@@ -62,17 +78,35 @@ export default function App() {
         />
       </div>
 
-      {/* Background Cursor Glow (Sits above vault background, strictly behind foreground text & cards) */}
+      {/* Background Cursor Glow */}
       <CursorLightShade ambience={ambience} />
 
-      <Navbar onCycleAmbience={handleCycleAmbience} />
+      <Navbar
+        onCycleAmbience={handleCycleAmbience}
+        onOpenLegalPage={setLegalPage}
+      />
 
       <main className="relative z-10 flex-1">
         <HeroSection ambience={ambience} />
-        <ShowcaseGrid />
+        <BusinessInquiryForm onOpenLegalPage={setLegalPage} />
       </main>
 
-      <Footer />
+      <Footer onOpenLegalPage={setLegalPage} />
+
+      <LegalInfoModal
+        activePage={legalPage}
+        onSelectPage={setLegalPage}
+        onClose={() => setLegalPage(null)}
+        onJumpToForm={handleJumpToForm}
+      />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <AppShell />
+    </ErrorBoundary>
   );
 }

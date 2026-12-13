@@ -1,0 +1,16 @@
+{
+  "name": "Dasaram for Business",
+  "short_name": "Dasaram",
+  "description": "Custom websites and brand marketing games for shops and businesses—built far below market price.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#05060C",
+  "theme_color": "#05060C",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

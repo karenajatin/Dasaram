@@ -1,24 +1,58 @@
 import { BRAND_NAME } from '../data/studioData';
+import type { LegalPageId } from '../data/sitePolicies';
 import { SovereignCrest } from './SovereignCrest';
 
 interface NavbarProps {
   onCycleAmbience: () => void;
+  onOpenLegalPage: (page: LegalPageId) => void;
 }
 
-export function Navbar({ onCycleAmbience }: NavbarProps) {
+export function Navbar({ onCycleAmbience, onOpenLegalPage }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-40 bg-[#05060C]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1340px] items-center justify-between gap-6 px-6 lg:h-20 lg:px-12">
+    <header className="sticky top-0 z-40 bg-[#05060C]/88 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1340px] items-center justify-between gap-4 px-6 lg:h-20 lg:px-12">
         <a
           href="#top"
-          className="inline-flex items-center gap-3 whitespace-nowrap shrink-0 transition-opacity duration-200 hover:opacity-90"
+          className="inline-flex shrink-0 items-center gap-3 whitespace-nowrap transition-opacity duration-200 hover:opacity-90"
         >
           <SovereignCrest className="h-8 w-8 shrink-0" />
-          <span className="royal-gold-platinum-text font-serif text-xl font-bold tracking-tight sm:text-2xl">
+          <span className="royal-gold-platinum-text font-serif text-lg font-bold tracking-tight sm:text-2xl">
             {BRAND_NAME}
           </span>
         </a>
 
+        {/* Primary Desktop Links */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
+          <a
+            href="#inquiry-form"
+            className="text-sm font-medium text-[#E4EAF3] transition-colors duration-200 hover:text-[#FFE4A0]"
+          >
+            Submit Business
+          </a>
+          <button
+            type="button"
+            onClick={() => onOpenLegalPage('help')}
+            className="cursor-pointer text-sm font-medium text-[#C5D0E2] transition-colors duration-200 hover:text-[#FFE4A0]"
+          >
+            Help
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenLegalPage('contact')}
+            className="cursor-pointer text-sm font-medium text-[#C5D0E2] transition-colors duration-200 hover:text-[#FFE4A0]"
+          >
+            Contact Us
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenLegalPage('privacy')}
+            className="cursor-pointer text-sm font-medium text-[#C5D0E2] transition-colors duration-200 hover:text-[#FFE4A0]"
+          >
+            Privacy Policy
+          </button>
+        </nav>
+
+        {/* Right Control */}
         <button
           type="button"
           onClick={onCycleAmbience}

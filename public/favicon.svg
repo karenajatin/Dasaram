@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#05060C" />
+  <rect x="3" y="3" width="58" height="58" rx="9" stroke="url(#goldRing)" stroke-width="2" />
+  <polygon points="32,10 52,32 32,54 12,32" fill="url(#crestBg)" stroke="url(#goldRing)" stroke-width="2" />
+  <polygon points="32,18 44,32 32,46 20,32" fill="url(#jewel)" />
+  <circle cx="32" cy="32" r="4" fill="#FFE4A0" />
+  <defs>
+    <linearGradient id="goldRing" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE4A0" />
+      <stop offset="0.5" stop-color="#F2C86A" />
+      <stop offset="1" stop-color="#E4EAF3" />
+    </linearGradient>
+    <linearGradient id="crestBg" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111A38" />
+      <stop offset="1" stop-color="#1E0B16" />
+    </linearGradient>
+    <linearGradient id="jewel" x1="20" y1="18" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B82F6" />
+      <stop offset="0.52" stop-color="#F2C86A" />
+      <stop offset="1" stop-color="#D9234B" />
+    </linearGradient>
+  </defs>
+</svg>

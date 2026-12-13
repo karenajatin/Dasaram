@@ -1,0 +1,173 @@
+{
+  "entities": {
+    "BusinessInquiry": {
+      "title": "BusinessInquiry",
+      "description": "A business website or marketing game inquiry submitted by a shop or business owner.",
+      "type": "object",
+      "properties": {
+        "businessName": {
+          "type": "string",
+          "description": "Name of the shop or business",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Full name of the business owner",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "mobileNumber": {
+          "type": "string",
+          "description": "Owner mobile or WhatsApp contact number",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s()]{7,20}$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Owner email address",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "address": {
+          "type": "string",
+          "description": "Shop or business physical address",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "serviceType": {
+          "type": "string",
+          "description": "Requested service category",
+          "enum": ["website", "marketing_game", "both"]
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional additional project details from the owner",
+          "maxLength": 600
+        },
+        "adminNotes": {
+          "type": "string",
+          "description": "Internal follow-up notes editable only by verified admins",
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "description": "Workflow state of the business inquiry",
+          "enum": ["new", "contacted", "in_progress", "completed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was submitted"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was last updated"
+        }
+      },
+      "required": [
+        "businessName",
+        "ownerName",
+        "mobileNumber",
+        "email",
+        "address",
+        "serviceType",
+        "notes",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteVisit": {
+      "title": "SiteVisit",
+      "description": "Anonymized, non-PII session visit log used by the studio owner panel to count total, daily, and unique website visitors.",
+      "type": "object",
+      "properties": {
+        "visitedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the visit"
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "UTC date string in YYYY-MM-DD format for daily counts",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "pagePath": {
+          "type": "string",
+          "description": "Visited URL pathname",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "referrerHost": {
+          "type": "string",
+          "description": "Referring domain hostname or 'direct'",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "deviceType": {
+          "type": "string",
+          "description": "Device category of the visitor",
+          "enum": ["mobile", "tablet", "desktop"]
+        },
+        "isNewVisitor": {
+          "type": "boolean",
+          "description": "Whether this is the browser's first recorded visit"
+        }
+      },
+      "required": [
+        "visitedAt",
+        "dateKey",
+        "pagePath",
+        "referrerHost",
+        "deviceType",
+        "isNewVisitor"
+      ]
+    },
+    "AdminProfile": {
+      "title": "AdminProfile",
+      "description": "Read-only admin membership marker document for role-based access control.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified administrator email address",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "description": "Administrator role designation",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": {
+        "$ref": "#/entities/BusinessInquiry"
+      },
+      "description": "Stores customer business website and marketing game inquiries; public create-only with strict schema validation, admin-only read/update/delete to isolate customer PII."
+    },
+    "/visits/{visitId}": {
+      "schema": {
+        "$ref": "#/entities/SiteVisit"
+      },
+      "description": "Stores anonymized website visitor session logs; public create-only with strict validation, admin-only read/delete."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminProfile"
+      },
+      "description": "Trusted administrator lookup collection; immutable from client SDKs."
+    }
+  }
+}
