@@ -23,7 +23,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 export const db = initializeFirestore(app, {
-  experimentalAutoDetectLongPolling: true,
+  experimentalForceLongPolling: true,
 });
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
@@ -105,8 +105,6 @@ export const INQUIRY_LIMITS = {
   businessName: { min: 2, max: 120 },
   ownerName: { min: 2, max: 100 },
   mobileNumber: { min: 7, max: 20, pattern: /^[0-9+\-\s()]{7,20}$/ },
-  email: { min: 5, max: 120, pattern: /^[^@\s]+@[^@\s]+\.[^@\s]+$/ },
-  address: { min: 5, max: 300 },
   notes: { max: 600 },
   adminNotes: { max: 600 },
 } as const;
@@ -119,8 +117,8 @@ export interface BusinessInquiryRecord {
   businessName: string;
   ownerName: string;
   mobileNumber: string;
-  email: string;
-  address: string;
+  email?: string;
+  address?: string;
   serviceType: InquiryServiceType;
   notes: string;
   adminNotes?: string;

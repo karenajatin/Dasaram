@@ -24,20 +24,6 @@
           "maxLength": 20,
           "pattern": "^[0-9+\\-\\s()]{7,20}$"
         },
-        "email": {
-          "type": "string",
-          "format": "email",
-          "description": "Owner email address",
-          "minLength": 5,
-          "maxLength": 120,
-          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
-        },
-        "address": {
-          "type": "string",
-          "description": "Shop or business physical address",
-          "minLength": 5,
-          "maxLength": 300
-        },
         "serviceType": {
           "type": "string",
           "description": "Requested service category",
@@ -73,8 +59,6 @@
         "businessName",
         "ownerName",
         "mobileNumber",
-        "email",
-        "address",
         "serviceType",
         "notes",
         "status",
@@ -94,7 +78,7 @@
         },
         "dateKey": {
           "type": "string",
-          "description": "UTC date string in YYYY-MM-DD format for daily counts",
+          "description": "Local date string in YYYY-MM-DD format for daily counts",
           "minLength": 10,
           "maxLength": 10,
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"

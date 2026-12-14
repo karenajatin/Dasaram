@@ -1,12 +1,10 @@
 import { motion } from 'motion/react';
-import { ArrowUpRight, Gamepad2 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Gamepad2 } from 'lucide-react';
 import {
   BRAND_NAME,
   CLIENT_WEBSITES,
-  SIGNATURE_VISUAL,
   type AmbienceMode,
 } from '../data/studioData';
-import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
   ambience: AmbienceMode;
@@ -23,7 +21,7 @@ export function HeroSection({ ambience }: HeroSectionProps) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-7 pb-8 lg:pt-9 lg:pb-10"
+      className="relative overflow-hidden py-14 sm:py-16 lg:py-24"
     >
       {/* Subtle Ambient Horizon Lighting (Layered cleanly behind foreground cards) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
@@ -50,61 +48,43 @@ export function HeroSection({ ambience }: HeroSectionProps) {
         />
       </div>
 
-      {/* Clean, Spacious 12-Column Luxury Layout */}
+      {/* Spacious, Uncluttered 12-Column Layout */}
       <div className="relative z-10 mx-auto w-full max-w-[1340px] px-6 lg:px-12">
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* LEFT SIDE: Open Flagship Brand Identity + Compact Marketing Games Card */}
-          <div className="flex flex-col gap-6 lg:col-span-6">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-xl"
-            >
-              <h1 className="royal-gold-platinum-text font-serif text-[clamp(2.55rem,4.8vw,4.25rem)] leading-[1.06] font-bold tracking-[-0.02em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
-                {BRAND_NAME}
-              </h1>
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* LEFT SIDE: Clean Flagship Statement & Direct Action */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-xl lg:col-span-6"
+          >
+            <h1 className="royal-gold-platinum-text font-serif text-[clamp(2.65rem,5vw,4.4rem)] leading-[1.06] font-bold tracking-[-0.02em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+              {BRAND_NAME}
+            </h1>
 
-              <div aria-hidden="true" className="royal-prism-line mt-6 h-[2px] w-32 opacity-90" />
+            <div aria-hidden="true" className="royal-prism-line mt-6 h-[2px] w-28 opacity-90" />
 
-              <p className="mt-6 text-lg leading-[1.7] font-medium text-[#F1F5FA] drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)] sm:text-xl">
-                Custom websites for shops and businesses to earn online—built far below market price.
-              </p>
-            </motion.div>
+            <p className="mt-6 text-lg leading-[1.7] font-medium text-[#F1F5FA] drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)] sm:text-xl">
+              Custom websites for shops and businesses to earn online—built far below market price.
+            </p>
 
-            {/* Bottom-Left: Sleek Compact Marketing Games Card (Opaque so glow stays strictly behind) */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="relative max-w-xl overflow-hidden rounded-md border border-[#F2C86A]/32 bg-gradient-to-br from-[#0C1124] via-[#090C19] to-[#180A14] p-6 shadow-[0_20px_55px_rgba(0,0,0,0.65)] sm:p-7"
-            >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#3B82F6] via-[#F2C86A] to-[#F43F5E]"
-              />
+            <div className="mt-8">
+              <a
+                href="#inquiry-form"
+                className="inline-flex items-center gap-2.5 rounded-sm border border-[#FFE4A0] bg-gradient-to-r from-[#E5B852] via-[#F2C86A] to-[#FFE4A0] px-6 py-3 text-sm font-bold text-[#05060C] shadow-[0_12px_32px_rgba(242,200,106,0.26)] transition-all duration-200 hover:brightness-105"
+              >
+                <span>Get Your Business Website</span>
+                <ArrowDown className="h-4 w-4" />
+              </a>
+            </div>
+          </motion.div>
 
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-[#F2C86A]/35 bg-[#F2C86A]/10 text-[#FFE4A0]">
-                  <Gamepad2 className="h-4 w-4" />
-                </span>
-                <h2 className="font-serif text-xl font-bold text-[#F7FAFF] sm:text-2xl">
-                  Brand Marketing Games
-                </h2>
-              </div>
-
-              <p className="mt-3.5 text-[15px] leading-[1.7] text-[#D7E0EE]">
-                We also build custom games for your business—people come to play and market your brand automatically.
-              </p>
-            </motion.div>
-          </div>
-
-          {/* RIGHT SIDE: Businesses We've Launched + Compact Client Card + Luxury Visual */}
+          {/* RIGHT SIDE: Launched Work + Brand Marketing Games (Photo removed, airy spacing) */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col gap-5 lg:col-span-6"
+            transition={{ duration: 0.72, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col gap-6 lg:col-span-6"
           >
             <div className="flex items-end justify-between gap-4 border-b border-[#E4EAF3]/18 pb-4">
               <h2 className="font-serif text-2xl font-bold text-[#F7FAFF] drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)] sm:text-3xl">
@@ -145,19 +125,25 @@ export function HeroSection({ ambience }: HeroSectionProps) {
               ))}
             </div>
 
-            <div className="relative overflow-hidden rounded-md border border-[#E4EAF3]/18 bg-[#080B16] shadow-[0_24px_65px_rgba(0,0,0,0.7)]">
-              <div className="aspect-[24/9] max-h-[185px] w-full overflow-hidden">
-                <ResilientImage
-                  src={SIGNATURE_VISUAL.imageUrl}
-                  alt={SIGNATURE_VISUAL.imageAlt}
-                  fallbackTitle={BRAND_NAME}
-                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.03]"
-                />
-              </div>
-              <div
+            {/* Clean Brand Marketing Games Card */}
+            <div className="relative overflow-hidden rounded-md border border-[#F2C86A]/30 bg-gradient-to-br from-[#0C1124] via-[#090C19] to-[#180A14] p-6 shadow-[0_20px_55px_rgba(0,0,0,0.62)]">
+              <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05060C]/65 via-transparent to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#3B82F6] via-[#F2C86A] to-[#F43F5E]"
               />
+
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-[#F2C86A]/35 bg-[#F2C86A]/10 text-[#FFE4A0]">
+                  <Gamepad2 className="h-4 w-4" />
+                </span>
+                <h2 className="font-serif text-xl font-bold text-[#F7FAFF]">
+                  Brand Marketing Games
+                </h2>
+              </div>
+
+              <p className="mt-3 text-sm leading-[1.7] text-[#D7E0EE]">
+                Custom games built around your business—customers play and promote your brand automatically.
+              </p>
             </div>
           </motion.div>
         </div>

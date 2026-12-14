@@ -56,9 +56,6 @@ service cloud.firestore {
         && data.ownerName is string && data.ownerName.size() >= 2 && data.ownerName.size() <= 100
         && data.mobileNumber is string && data.mobileNumber.size() >= 7 && data.mobileNumber.size() <= 20
         && data.mobileNumber.matches('^[0-9+\\-\\s()]{7,20}$')
-        && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
-        && data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
-        && data.address is string && data.address.size() >= 5 && data.address.size() <= 300
         && isValidServiceType(data.serviceType)
         && data.notes is string && data.notes.size() <= 600
         && data.createdAt is timestamp
@@ -70,8 +67,6 @@ service cloud.firestore {
           'businessName',
           'ownerName',
           'mobileNumber',
-          'email',
-          'address',
           'serviceType',
           'notes',
           'status',
@@ -82,8 +77,6 @@ service cloud.firestore {
           'businessName',
           'ownerName',
           'mobileNumber',
-          'email',
-          'address',
           'serviceType',
           'notes',
           'status',
@@ -101,8 +94,6 @@ service cloud.firestore {
           'businessName',
           'ownerName',
           'mobileNumber',
-          'email',
-          'address',
           'serviceType',
           'notes',
           'status',
@@ -123,6 +114,8 @@ service cloud.firestore {
           'updatedAt'
         ])
         && isValidInquiryCoreFields(data)
+        && (!('email' in data) || (data.email is string && data.email.size() <= 120))
+        && (!('address' in data) || (data.address is string && data.address.size() <= 300))
         && isValidStatus(data.status)
         && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 600));
     }
@@ -154,7 +147,6 @@ service cloud.firestore {
     }
 
     // --- Collection: /inquiries/{inquiryId} ---
-    // Public visitors may submit inquiries; ONLY verified admins can read, list, update, or delete (strict PII isolation).
     match /inquiries/{inquiryId} {
       allow get: if isSignedIn() && isValidId(inquiryId) && isAdmin();
       allow list: if isSignedIn() && isAdmin();
@@ -169,7 +161,6 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && (
-          // Action: Update Inquiry Workflow Status or Admin Notes
           incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
           incoming().diff(existing()).affectedKeys().hasOnly(['adminNotes', 'updatedAt']) ||
           incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt'])
@@ -179,7 +170,6 @@ service cloud.firestore {
     }
 
     // --- Collection: /visits/{visitId} ---
-    // Public visitors log anonymized session visits; ONLY verified admins can read, count, or delete.
     match /visits/{visitId} {
       allow get: if isSignedIn() && isValidId(visitId) && isAdmin();
       allow list: if isSignedIn() && isAdmin();
@@ -189,7 +179,6 @@ service cloud.firestore {
     }
 
     // --- Collection: /admins/{adminId} ---
-    // Read-only self-check; strictly immutable from client SDKs to block privilege escalation.
     match /admins/{adminId} {
       allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
       allow list, create, update, delete: if false;

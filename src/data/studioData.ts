@@ -1,5 +1,4 @@
 import heroVaultImage from '../assets/images/hero_sovereign_maison_1796752339580.jpg';
-import prismSignetImage from '../assets/images/signature_prism_atelier_1796752309481.jpg';
 
 export type AmbienceMode = 'imperial' | 'sapphire' | 'crimson';
 
@@ -17,12 +16,6 @@ export const MAISON_ARTWORK = {
   heroUrl: heroVaultImage,
   heroAlt:
     'Monumental dark architectural vault with brushed gold and polished silver arches illuminated by sapphire blue and ruby crimson reflections',
-};
-
-export const SIGNATURE_VISUAL = {
-  imageUrl: prismSignetImage,
-  imageAlt:
-    'Brushed gold signet with imperial sapphire beside polished silver signet with crimson ruby on dark slate',
 };
 
 export const AMBIENCE_MODES: { id: AmbienceMode; label: string }[] = [

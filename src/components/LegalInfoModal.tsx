@@ -250,9 +250,9 @@ export function LegalInfoModal({
                   Fastest Way to Get Started
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#D7E0EE]">
-                  Submit your Shop/Business Name, Owner Name, Mobile Number, Email, and Address
-                  using our dedicated form. Your submission enters our live database immediately so
-                  we can call you with a tailored website or marketing game proposal.
+                  Submit your Shop/Business Name, Owner Name, and Mobile Number using our form. Your
+                  submission enters our database immediately so we can call you with a tailored
+                  website or marketing game proposal.
                 </p>
                 <button
                   type="button"
