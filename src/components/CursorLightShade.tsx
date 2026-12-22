@@ -56,7 +56,7 @@ export function CursorLightShade({ ambience }: CursorLightShadeProps) {
     let coreY = targetY;
     let visible = false;
     let rafId = 0;
-    let lastTime = performance.now();
+    let lastTime = 0;
 
     const setVisibility = (show: boolean) => {
       if (visible === show) return;
@@ -64,22 +64,6 @@ export function CursorLightShade({ ambience }: CursorLightShadeProps) {
       if (wrapperRef.current) {
         wrapperRef.current.style.opacity = show ? '1' : '0';
       }
-    };
-
-    const handlePointerMove = (event: PointerEvent) => {
-      targetX = event.clientX;
-      targetY = event.clientY;
-      if (!visible) {
-        outerX = targetX;
-        outerY = targetY;
-        coreX = targetX;
-        coreY = targetY;
-      }
-      setVisibility(true);
-    };
-
-    const handlePointerLeave = () => {
-      setVisibility(false);
     };
 
     const animate = (now: number) => {
@@ -104,19 +88,53 @@ export function CursorLightShade({ ambience }: CursorLightShadeProps) {
         coreRef.current.style.transform = `translate3d(${coreX - 180}px, ${coreY - 180}px, 0)`;
       }
 
+      const settled =
+        Math.abs(targetX - outerX) < 0.35 &&
+        Math.abs(targetY - outerY) < 0.35 &&
+        Math.abs(targetX - coreX) < 0.35 &&
+        Math.abs(targetY - coreY) < 0.35;
+
+      if (!settled) {
+        rafId = window.requestAnimationFrame(animate);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (rafId !== 0) return;
+      lastTime = performance.now();
       rafId = window.requestAnimationFrame(animate);
+    };
+
+    const handlePointerMove = (event: PointerEvent) => {
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!visible) {
+        outerX = targetX;
+        outerY = targetY;
+        coreX = targetX;
+        coreY = targetY;
+      }
+      setVisibility(true);
+      startLoop();
+    };
+
+    const handlePointerLeave = () => {
+      setVisibility(false);
     };
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     document.addEventListener('mouseleave', handlePointerLeave);
     window.addEventListener('blur', handlePointerLeave);
-    rafId = window.requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener('pointermove', handlePointerMove);
       document.removeEventListener('mouseleave', handlePointerLeave);
       window.removeEventListener('blur', handlePointerLeave);
-      window.cancelAnimationFrame(rafId);
+      if (rafId !== 0) {
+        window.cancelAnimationFrame(rafId);
+      }
     };
   }, []);
 
@@ -130,17 +148,17 @@ export function CursorLightShade({ ambience }: CursorLightShadeProps) {
     >
       <div
         ref={outerLeftRef}
-        className="absolute top-0 left-0 h-[720px] w-[720px] will-change-transform"
+        className="absolute top-0 left-0 h-[720px] w-[720px]"
         style={{ background: palette.outerLeft }}
       />
       <div
         ref={outerRightRef}
-        className="absolute top-0 left-0 h-[720px] w-[720px] will-change-transform"
+        className="absolute top-0 left-0 h-[720px] w-[720px]"
         style={{ background: palette.outerRight }}
       />
       <div
         ref={coreRef}
-        className="absolute top-0 left-0 h-[360px] w-[360px] will-change-transform"
+        className="absolute top-0 left-0 h-[360px] w-[360px]"
         style={{ background: palette.core }}
       />
     </div>

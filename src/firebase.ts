@@ -1,14 +1,22 @@
 import { initializeApp } from 'firebase/app';
 import { getAnalytics, isSupported as isAnalyticsSupported } from 'firebase/analytics';
-import { getAuth, GoogleAuthProvider, type User } from 'firebase/auth';
 import {
   addDoc,
   collection,
-  doc,
-  getDocFromServer,
   initializeFirestore,
   serverTimestamp,
 } from 'firebase/firestore';
+import {
+  INQUIRY_LIMITS,
+  type InquiryServiceType,
+} from './data/inquiryLimits';
+
+export { INQUIRY_LIMITS };
+export type {
+  BusinessInquiryRecord,
+  InquiryServiceType,
+  InquiryStatus,
+} from './data/inquiryLimits';
 
 // User-provided Firebase configuration for project: bhagiratha-425
 const firebaseConfig = {
@@ -25,27 +33,27 @@ const app = initializeApp(firebaseConfig);
 export const db = initializeFirestore(app, {
   experimentalForceLongPolling: true,
 });
-export const auth = getAuth(app);
-export const googleProvider = new GoogleAuthProvider();
 
-// Initialize Firebase Analytics safely only when supported by the browser environment
+// Defer Firebase Analytics until browser is idle so it never slows down page rendering
 if (typeof window !== 'undefined') {
-  void isAnalyticsSupported()
-    .then((supported) => {
-      if (supported) {
-        getAnalytics(app);
-      }
-    })
-    .catch(() => {
-      // Analytics unavailable in restricted browser contexts
-    });
-}
-
-export const OWNER_ADMIN_EMAIL = 'karenajatin425@gmail.com';
-
-export function isVerifiedOwner(user: User | null): boolean {
-  if (!user || !user.email || !user.emailVerified) return false;
-  return user.email.toLowerCase() === OWNER_ADMIN_EMAIL.toLowerCase();
+  const initAnalytics = () => {
+    void isAnalyticsSupported()
+      .then((supported) => {
+        if (supported) {
+          getAnalytics(app);
+        }
+      })
+      .catch(() => {
+        // Analytics unavailable in restricted browser contexts
+      });
+  };
+  if ('requestIdleCallback' in window) {
+    (window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(
+      initAnalytics,
+    );
+  } else {
+    globalThis.setTimeout(initAnalytics, 1500);
+  }
 }
 
 export enum OperationType {
@@ -82,16 +90,12 @@ export function handleFirestoreError(
   const errInfo: FirestoreErrorInfo = {
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
-      userId: auth.currentUser?.uid,
-      email: auth.currentUser?.email,
-      emailVerified: auth.currentUser?.emailVerified,
-      isAnonymous: auth.currentUser?.isAnonymous,
-      tenantId: auth.currentUser?.tenantId,
-      providerInfo:
-        auth.currentUser?.providerData?.map((provider) => ({
-          providerId: provider.providerId,
-          email: provider.email,
-        })) || [],
+      userId: null,
+      email: null,
+      emailVerified: null,
+      isAnonymous: null,
+      tenantId: null,
+      providerInfo: [],
     },
     operationType,
     path,
@@ -100,31 +104,24 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
-// Validation limits synchronized verbatim with firebase-blueprint.json & firestore.rules
-export const INQUIRY_LIMITS = {
-  businessName: { min: 2, max: 120 },
-  ownerName: { min: 2, max: 100 },
-  mobileNumber: { min: 7, max: 20, pattern: /^[0-9+\-\s()]{7,20}$/ },
-  notes: { max: 600 },
-  adminNotes: { max: 600 },
-} as const;
-
-export type InquiryServiceType = 'website' | 'marketing_game' | 'both';
-export type InquiryStatus = 'new' | 'contacted' | 'in_progress' | 'completed';
-
-export interface BusinessInquiryRecord {
-  id: string;
+export async function submitBusinessInquiry(payload: {
   businessName: string;
   ownerName: string;
   mobileNumber: string;
-  email?: string;
-  address?: string;
   serviceType: InquiryServiceType;
   notes: string;
-  adminNotes?: string;
-  status: InquiryStatus;
-  createdAt?: Date | null;
-  updatedAt?: Date | null;
+}): Promise<string> {
+  const docRef = await addDoc(collection(db, 'inquiries'), {
+    businessName: payload.businessName.trim().slice(0, INQUIRY_LIMITS.businessName.max),
+    ownerName: payload.ownerName.trim().slice(0, INQUIRY_LIMITS.ownerName.max),
+    mobileNumber: payload.mobileNumber.trim().slice(0, INQUIRY_LIMITS.mobileNumber.max),
+    serviceType: payload.serviceType,
+    notes: payload.notes.trim().slice(0, INQUIRY_LIMITS.notes.max),
+    status: 'new' as const,
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+  return docRef.id;
 }
 
 const SESSION_VISIT_KEY = 'dasaram_visit_logged_v1';
@@ -196,16 +193,3 @@ export async function recordSiteVisit(): Promise<void> {
     // Never interrupt or show errors to public website visitors
   }
 }
-
-// Validate connectivity to Firestore once on startup
-async function testConnection() {
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-    }
-  }
-}
-
-void testConnection();

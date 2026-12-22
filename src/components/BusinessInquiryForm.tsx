@@ -1,5 +1,4 @@
 import { type FormEvent, useState } from 'react';
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import {
   Building2,
   Check,
@@ -13,12 +12,9 @@ import {
   User,
 } from 'lucide-react';
 import {
-  db,
-  handleFirestoreError,
   INQUIRY_LIMITS,
-  OperationType,
   type InquiryServiceType,
-} from '../firebase';
+} from '../data/inquiryLimits';
 import type { LegalPageId } from '../data/sitePolicies';
 
 interface BusinessInquiryFormProps {
@@ -134,32 +130,39 @@ export function BusinessInquiryForm({ onOpenLegalPage }: BusinessInquiryFormProp
       mobileNumber: values.mobileNumber.trim().slice(0, INQUIRY_LIMITS.mobileNumber.max),
       serviceType: values.serviceType,
       notes: values.notes.trim().slice(0, INQUIRY_LIMITS.notes.max),
-      status: 'new' as const,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
     };
 
+    let firebaseMod: typeof import('../firebase') | null = null;
     try {
-      const docRef = await addDoc(collection(db, 'inquiries'), payload);
+      firebaseMod = await import('../firebase');
+      const referenceId = await firebaseMod.submitBusinessInquiry(payload);
       setSubmittedRecord({
-        referenceId: docRef.id,
+        referenceId,
         businessName: payload.businessName,
         ownerName: payload.ownerName,
       });
       setValues(INITIAL_VALUES);
       setErrors({});
     } catch (error) {
-      try {
-        handleFirestoreError(error, OperationType.CREATE, 'inquiries');
-      } catch (wrappedError) {
-        const msg = wrappedError instanceof Error ? wrappedError.message : '';
-        if (msg.includes('Quota exceeded')) {
-          setSubmitError(
-            'Daily submission limit reached temporarily. Please email us via Contact Us.',
+      if (firebaseMod) {
+        try {
+          firebaseMod.handleFirestoreError(
+            error,
+            firebaseMod.OperationType.CREATE,
+            'inquiries',
           );
-        } else {
-          setSubmitError('Could not submit right now. Please check your details and try again.');
+        } catch (wrappedError) {
+          const msg = wrappedError instanceof Error ? wrappedError.message : '';
+          if (msg.includes('Quota exceeded')) {
+            setSubmitError(
+              'Daily submission limit reached temporarily. Please email us via Contact Us.',
+            );
+          } else {
+            setSubmitError('Could not submit right now. Please check your details and try again.');
+          }
         }
+      } else {
+        setSubmitError('Could not submit right now. Please check your connection and try again.');
       }
     } finally {
       setSubmitting(false);

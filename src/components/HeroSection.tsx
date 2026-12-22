@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import { ArrowDown, ArrowUpRight, Gamepad2 } from 'lucide-react';
 import {
   BRAND_NAME,
@@ -48,16 +47,11 @@ export function HeroSection({ ambience }: HeroSectionProps) {
         />
       </div>
 
-      {/* Spacious, Uncluttered 12-Column Layout */}
+      {/* Spacious, Uncluttered 12-Column Layout (Renders immediately at opacity: 1 for instant LCP) */}
       <div className="relative z-10 mx-auto w-full max-w-[1340px] px-6 lg:px-12">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* LEFT SIDE: Clean Flagship Statement & Direct Action */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-xl lg:col-span-6"
-          >
+          <div className="max-w-xl lg:col-span-6">
             <h1 className="royal-gold-platinum-text font-serif text-[clamp(2.65rem,5vw,4.4rem)] leading-[1.06] font-bold tracking-[-0.02em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
               {BRAND_NAME}
             </h1>
@@ -77,15 +71,10 @@ export function HeroSection({ ambience }: HeroSectionProps) {
                 <ArrowDown className="h-4 w-4" />
               </a>
             </div>
-          </motion.div>
+          </div>
 
-          {/* RIGHT SIDE: Launched Work + Brand Marketing Games (Photo removed, airy spacing) */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.72, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col gap-6 lg:col-span-6"
-          >
+          {/* RIGHT SIDE: Launched Work + Brand Marketing Games */}
+          <div className="flex flex-col gap-6 lg:col-span-6">
             <div className="flex items-end justify-between gap-4 border-b border-[#E4EAF3]/18 pb-4">
               <h2 className="font-serif text-2xl font-bold text-[#F7FAFF] drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)] sm:text-3xl">
                 Businesses We&apos;ve Launched
@@ -145,7 +134,7 @@ export function HeroSection({ ambience }: HeroSectionProps) {
                 Custom games built around your business—customers play and promote your brand automatically.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
